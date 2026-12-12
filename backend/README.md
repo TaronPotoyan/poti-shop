@@ -3,14 +3,14 @@
 Local development workspace (npm workspaces), docker-compose and Kubernetes manifests
 for the Shoes Market microservices. Each service is its own repository:
 
-| Folder           | Repository                                                              | Port | Database (`poti-db`)              |
-| ---------------- | ----------------------------------------------------------------------- | ---- | --------------------------------- |
-| `shared/`        | `shoes-market-shared` (npm package `@taronpotoyan/shoes-market-shared`) | –    | –                                 |
-| `users/`         | `shoes-market-users`                                                    | 3001 | Postgres, schema `users`          |
-| `marketplace/`   | `shoes-market-marketplace`                                              | 3002 | MongoDB + S3 images               |
-| `orders/`        | `shoes-market-orders`                                                   | 3003 | Postgres, schema `orders`         |
-| `transactions/`  | `shoes-market-transactions`                                             | 3004 | Postgres, schema `transactions`   |
-| `notifications/` | `shoes-market-notifications`                                            | 3005 | MongoDB                           |
+| Folder           | Repository                                                              | Port | Database (`poti-db`)            |
+| ---------------- | ----------------------------------------------------------------------- | ---- | ------------------------------- |
+| `shared/`        | `shoes-market-shared` (npm package `@taronpotoyan/shoes-market-shared`) | –    | –                               |
+| `users/`         | `shoes-market-users`                                                    | 3001 | Postgres, schema `users`        |
+| `marketplace/`   | `shoes-market-marketplace`                                              | 3002 | MongoDB + S3 images             |
+| `orders/`        | `shoes-market-orders`                                                   | 3003 | Postgres, schema `orders`       |
+| `transactions/`  | `shoes-market-transactions`                                             | 3004 | Postgres, schema `transactions` |
+| `notifications/` | `shoes-market-notifications`                                            | 3005 | MongoDB                         |
 
 The Postgres services share one database, `poti-db`; each keeps its tables and its
 TypeORM `migrations` table in its own schema (created by `docker/postgres/init.sql`).
