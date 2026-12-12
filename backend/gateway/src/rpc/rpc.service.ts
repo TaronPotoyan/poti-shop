@@ -1,6 +1,6 @@
+import { timeout } from 'rxjs';
 import { ModuleRef } from '@nestjs/core';
 import { ConfigService } from '@nestjs/config';
-import { firstValueFrom, timeout } from 'rxjs';
 import { ClientProxy, RmqRecordBuilder } from '@nestjs/microservices';
 import {
   Logger,
@@ -42,11 +42,10 @@ export class RpcService implements OnApplicationShutdown {
       const record = new RmqRecordBuilder(payload)
         .setOptions({ expiration: String(timeoutMs) })
         .build();
-      return await firstValueFrom(
-        this.client(service)
-          .send<TReply>(pattern, record)
-          .pipe(timeout(timeoutMs)),
-      );
+      return (await this.client(service)
+        .send<TReply>(pattern, record)
+        .pipe(timeout(timeoutMs))
+        .toPromise()) as TReply;
     } catch (error) {
       const http = toHttpException(service, pattern, error, timeoutMs);
       if (http.getStatus() >= HttpStatus.INTERNAL_SERVER_ERROR) {
@@ -57,7 +56,7 @@ export class RpcService implements OnApplicationShutdown {
   }
 
   emit<TPayload>(service: ServiceName, pattern: string, payload: TPayload) {
-    return firstValueFrom(this.client(service).emit(pattern, payload));
+    return this.client(service).emit(pattern, payload).toPromise();
   }
 
   async onApplicationShutdown() {
