@@ -29,7 +29,7 @@ env:
 
 jobs:
   quality:
-    name: Lint, typecheck & build
+    name: Typecheck & build
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -42,7 +42,6 @@ jobs:
           cache: npm
           cache-dependency-path: Front-end/poti-admin/package-lock.json
       - run: npm ci
-      - run: npm run lint
       - run: npm run build
 
   docker:

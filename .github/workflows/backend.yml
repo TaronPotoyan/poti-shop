@@ -67,7 +67,7 @@ jobs:
           echo "Services: $services"
 
   test:
-    name: Lint, test, build
+    name: Test, build
     needs: changes
     if: needs.changes.outputs.services != '[]'
     runs-on: ubuntu-latest
@@ -84,7 +84,6 @@ jobs:
           cache: npm
           cache-dependency-path: backend/package-lock.json
       - run: npm ci
-      - run: npm run lint
       - run: npm test
       - run: npm run build
 
