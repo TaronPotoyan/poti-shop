@@ -121,6 +121,8 @@ jobs:
             echo "$GHCR_PULL_TOKEN" | $SSH "$KUBECTL -n poti create secret docker-registry ghcr \
               --docker-server=ghcr.io --docker-username=${{ github.repository_owner }} \
               --docker-password=\"\$(cat)\" --dry-run=client -o yaml | $KUBECTL apply -f -"
+          elif ! $SSH "$KUBECTL -n poti get secret ghcr" >/dev/null 2>&1; then
+            echo "::warning::GHCR_PULL_TOKEN is not set and the cluster has no 'ghcr' secret: private images will fail with ImagePullBackOff."
           fi
 
       - name: Apply
@@ -132,7 +134,11 @@ jobs:
 
       - name: Wait for rollout
         run: |
-          $SSH "for r in \$($KUBECTL -n poti get statefulset,deployment -o name); do $KUBECTL -n poti rollout status \$r --timeout=300s || exit 1; done"
+          if ! $SSH "for r in \$($KUBECTL -n poti get statefulset,deployment -o name); do echo \"--- \$r\"; $KUBECTL -n poti rollout status \$r --timeout=300s || exit 1; done"; then
+            echo "::error::Rollout did not finish. Pod state and recent events follow."
+            $SSH "$KUBECTL -n poti get pods -o wide; echo; $KUBECTL -n poti get events --sort-by=.lastTimestamp | tail -40" || true
+            exit 1
+          fi
           $SSH "$KUBECTL -n poti get pods -o wide"
 
       - name: Remove secrets from the server
