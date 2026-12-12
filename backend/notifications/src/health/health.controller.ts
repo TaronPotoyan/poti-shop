@@ -4,7 +4,7 @@ import {
   HealthCheck,
   HealthCheckService,
   HealthIndicatorService,
-  MongooseHealthIndicator,
+  TypeOrmHealthIndicator,
 } from '@nestjs/terminus';
 
 @Controller('health')
@@ -12,7 +12,7 @@ export class HealthController {
   constructor(
     private readonly health: HealthCheckService,
     private readonly indicators: HealthIndicatorService,
-    private readonly db: MongooseHealthIndicator,
+    private readonly db: TypeOrmHealthIndicator,
     private readonly redis: RedisService,
   ) {}
 
@@ -20,7 +20,7 @@ export class HealthController {
   @HealthCheck()
   check() {
     return this.health.check([
-      () => this.db.pingCheck('mongodb'),
+      () => this.db.pingCheck('postgres'),
       async () => {
         const indicator = this.indicators.check('redis');
         try {

@@ -4,7 +4,7 @@ The **marketplace** microservice of Shoes Market (NestJS 12).
 
 - HTTP API under `/api/marketplace`, health check at `GET /health`
 - RabbitMQ consumer on queue `marketplace_queue`
-- MongoDB (Mongoose), Redis
+- PostgreSQL (TypeORM, schema `marketplace` in the shared `poti-db` database), Redis
 - Shared modules from [`@taronpotoyan/shoes-market-shared`](https://github.com/TaronPotoyan/shoes-market-shared)
 
 ## Images

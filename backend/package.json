@@ -26,9 +26,9 @@
     "dev:transactions": "npm run start:dev -w shoes-market-transactions",
     "dev:notifications": "npm run start:dev -w shoes-market-notifications",
     "dev:gateway": "npm run start:dev -w shoes-market-gateway",
-    "infra:up": "docker compose up -d postgres mongodb redis rabbitmq s3",
+    "infra:up": "docker compose up -d postgres redis rabbitmq s3",
     "infra:down": "docker compose down",
-    "infra:logs": "docker compose logs -f postgres mongodb redis rabbitmq s3",
+    "infra:logs": "docker compose logs -f postgres redis rabbitmq s3",
     "apps:up": "docker compose --profile apps up -d --build",
     "env:init": "bash scripts/init-env.sh",
     "clone": "bash scripts/clone-all.sh"

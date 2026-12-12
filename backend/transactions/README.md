@@ -4,7 +4,7 @@ The **transactions** microservice of Shoes Market (NestJS 12).
 
 - HTTP API under `/api/transactions`, health check at `GET /health`
 - RabbitMQ consumer on queue `transactions_queue`
-- PostgreSQL (TypeORM), Redis
+- PostgreSQL (TypeORM, schema `transactions` in the shared `poti-db` database), Redis
 - Shared modules from [`@taronpotoyan/shoes-market-shared`](https://github.com/TaronPotoyan/shoes-market-shared)
 
 ## Run
