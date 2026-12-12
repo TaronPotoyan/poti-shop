@@ -14,7 +14,13 @@
     "lint": "oxlint --type-aware src/",
     "test": "vitest run --passWithNoTests",
     "test:watch": "vitest",
-    "test:cov": "vitest run --coverage"
+    "test:cov": "vitest run --coverage",
+    "migration:create": "typeorm migration:create",
+    "migration:generate": "nest build && typeorm -d dist/database/data-source.js migration:generate --pretty",
+    "migration:run": "nest build && typeorm -d dist/database/data-source.js migration:run",
+    "migration:revert": "nest build && typeorm -d dist/database/data-source.js migration:revert",
+    "migration:show": "nest build && typeorm -d dist/database/data-source.js migration:show",
+    "migration:check": "nest build && typeorm -d dist/database/data-source.js migration:run && typeorm -d dist/database/data-source.js migration:generate --check src/database/migrations/Check"
   },
   "dependencies": {
     "@nestjs/common": "^12.6.3",

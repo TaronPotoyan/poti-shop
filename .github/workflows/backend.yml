@@ -87,10 +87,64 @@ jobs:
       - run: npm test
       - run: npm run build
 
+  migrations:
+    name: Migrations ${{ matrix.service }}
+    needs: changes
+    if: contains(needs.changes.outputs.services, 'users') || contains(needs.changes.outputs.services, 'orders') || contains(needs.changes.outputs.services, 'transactions')
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        service: [users, orders, transactions]
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: ci
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/ci
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci
+      # Applies every migration to an empty database, then fails if the
+      # entities still differ from it (an entity change without a migration).
+      - name: Migrations apply and match the entities
+        run: |
+          if ! npm run migration:check -w shoes-market-${{ matrix.service }}; then
+            echo "::error::Entities in ${{ matrix.service }} changed without a migration. Run: npm run migration:generate -w shoes-market-${{ matrix.service }} -- src/database/migrations/<Name>"
+            exit 1
+          fi
+      - name: Migrations revert cleanly
+        run: |
+          cd ${{ matrix.service }}
+          for f in src/database/migrations/*.ts; do
+            [ -e "$f" ] || break
+            npx typeorm -d dist/database/data-source.js migration:revert
+          done
+
   docker:
     name: Image ${{ matrix.service }}
-    needs: [changes, test]
-    if: github.event_name != 'pull_request' && needs.changes.outputs.services != '[]'
+    needs: [changes, test, migrations]
+    # migrations is skipped when no Postgres service changed: that still counts as a pass
+    if: >-
+      !cancelled() && github.event_name != 'pull_request' && needs.changes.outputs.services != '[]'
+      && needs.test.result == 'success'
+      && (needs.migrations.result == 'success' || needs.migrations.result == 'skipped')
     runs-on: ubuntu-latest
     permissions:
       contents: read
