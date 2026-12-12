@@ -4,7 +4,12 @@ import { rmqServerOptions } from '../rmq/rmq.options';
 import type { MicroserviceOptions } from '@nestjs/microservices';
 import { AllExceptionsFilter } from '../common/filters/all-exceptions.filter';
 import { LoggingInterceptor } from '../common/interceptors/logging.interceptor';
-import { Logger, ValidationPipe, type INestApplication, type Type } from '@nestjs/common';
+import {
+  Logger,
+  ValidationPipe,
+  type INestApplication,
+  type Type,
+} from '@nestjs/common';
 
 export interface BootstrapOptions {
   serviceName: string;
@@ -24,7 +29,11 @@ export async function bootstrapService(
   app.enableCors();
   app.enableShutdownHooks();
   app.useGlobalPipes(
-    new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, transform: true }),
+    new ValidationPipe({
+      whitelist: true,
+      forbidNonWhitelisted: true,
+      transform: true,
+    }),
   );
   app.useGlobalFilters(new AllExceptionsFilter());
   app.useGlobalInterceptors(new LoggingInterceptor());

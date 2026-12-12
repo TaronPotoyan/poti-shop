@@ -37,7 +37,7 @@ spec:
             - secretRef: { name: poti-secrets }
           env:
             - name: PORT
-              value: "3005"
+              value: '3005'
             - name: RABBITMQ_URL
               value: amqp://$(RABBITMQ_USER):$(RABBITMQ_PASSWORD)@rabbitmq:5672
             - name: MONGODB_URI

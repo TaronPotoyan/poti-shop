@@ -1,0 +1,111 @@
+name: Admin panel
+
+on:
+  push:
+    branches: [main]
+    paths:
+      [
+        'Front-end/poti-admin/**',
+        '.github/workflows/admin.yml',
+        '.github/actions/**',
+      ]
+  pull_request:
+    branches: [main]
+    paths:
+      [
+        'Front-end/poti-admin/**',
+        '.github/workflows/admin.yml',
+        '.github/actions/**',
+      ]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  REGISTRY: ghcr.io
+  APP_DIR: Front-end/poti-admin
+
+jobs:
+  quality:
+    name: Lint, typecheck & build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Front-end/poti-admin
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: Front-end/poti-admin/.nvmrc
+          cache: npm
+          cache-dependency-path: Front-end/poti-admin/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+
+  docker:
+    name: Build & push image
+    needs: quality
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      image: ${{ steps.image.outputs.tagged }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: image
+        run: |
+          name="${REGISTRY}/${GITHUB_REPOSITORY_OWNER,,}/poti-admin"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "tagged=$name:sha-${GITHUB_SHA}" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: ${{ env.APP_DIR }}
+          push: true
+          tags: |
+            ${{ steps.image.outputs.tagged }}
+            ${{ steps.image.outputs.name }}:latest
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+          build-args: |
+            VITE_USE_MOCK_API=${{ vars.ADMIN_VITE_USE_MOCK_API || 'true' }}
+            VITE_API_BASE_URL=${{ vars.ADMIN_VITE_API_BASE_URL || '/api' }}
+          cache-from: type=gha,scope=admin
+          cache-to: type=gha,mode=max,scope=admin
+
+  deploy:
+    name: Deploy to Kubernetes
+    needs: docker
+    if: github.ref == 'refs/heads/main' && vars.K8S_DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    environment: production
+    concurrency:
+      group: k8s-deploy-admin
+      cancel-in-progress: false
+    env:
+      KUBECTL: ${{ vars.KUBECTL || 'kubectl' }}
+      IMAGE: ${{ needs.docker.outputs.image }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/ssh-setup
+        with:
+          host: ${{ vars.SERVER_HOST }}
+          user: ${{ secrets.SERVER_USER }}
+          port: ${{ secrets.SERVER_SSH_PORT || '22' }}
+          key: ${{ secrets.SERVER_SSH_KEY }}
+      - name: Roll out the new image
+        run: $SSH "$KUBECTL -n poti set image deployment/admin admin=$IMAGE && $KUBECTL -n poti rollout status deployment/admin --timeout=180s"
+      - name: Clean up SSH key
+        if: always()
+        run: rm -f ~/.ssh/deployKey

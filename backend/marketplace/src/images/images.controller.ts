@@ -40,7 +40,9 @@ export class ImagesController {
   }
 
   @Post('batch')
-  @UseInterceptors(FilesInterceptor('files', 10, { limits: { fileSize: MAX_SIZE } }))
+  @UseInterceptors(
+    FilesInterceptor('files', 10, { limits: { fileSize: MAX_SIZE } }),
+  )
   uploadMany(@UploadedFiles(imagePipe()) files: Express.Multer.File[]) {
     return Promise.all(files.map((file) => this.storage.upload(FOLDER, file)));
   }

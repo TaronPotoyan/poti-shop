@@ -1,0 +1,39 @@
+# syntax=docker/dockerfile:1
+# Builds one backend service from the npm workspace in this folder, using the
+# shared package from ./shared (no GitHub Packages token needed).
+#   docker build -f Dockerfile.service --build-arg SERVICE=users --build-arg PORT=3001 .
+ARG NODE_IMAGE=node:24-alpine
+
+FROM ${NODE_IMAGE} AS build
+ARG SERVICE
+WORKDIR /app
+COPY . .
+ENV WS="-w @taronpotoyan/shoes-market-shared -w shoes-market-${SERVICE}"
+RUN --mount=type=cache,target=/root/.npm npm ci --ignore-scripts $WS
+RUN npm run build -w @taronpotoyan/shoes-market-shared \
+ && npm run build -w "shoes-market-${SERVICE}"
+# Reinstall production dependencies only and keep just what the service needs.
+RUN --mount=type=cache,target=/root/.npm \
+    find . -name node_modules -type d -prune -exec rm -rf {} + \
+ && npm ci --ignore-scripts --omit=dev $WS \
+ && mkdir -p /out \
+ && cp -a package.json node_modules /out/ \
+ && mkdir -p /out/shared /out/${SERVICE} \
+ && cp -a shared/package.json shared/dist /out/shared/ \
+ && cp -a ${SERVICE}/package.json ${SERVICE}/dist /out/${SERVICE}/ \
+ && if [ -d ${SERVICE}/node_modules ]; then cp -a ${SERVICE}/node_modules /out/${SERVICE}/; fi \
+ && if [ -d shared/node_modules ]; then cp -a shared/node_modules /out/shared/; fi
+
+FROM ${NODE_IMAGE} AS runtime
+ARG SERVICE
+ARG PORT=3001
+ENV NODE_ENV=production PORT=${PORT}
+RUN apk add --no-cache tini
+COPY --from=build --chown=node:node /out /app
+WORKDIR /app/${SERVICE}
+USER node
+EXPOSE ${PORT}
+HEALTHCHECK --interval=15s --timeout=3s --start-period=20s --retries=3 \
+  CMD wget -qO- "http://127.0.0.1:${PORT}/health" > /dev/null || exit 1
+ENTRYPOINT ["/sbin/tini", "--"]
+CMD ["node", "dist/main.js"]

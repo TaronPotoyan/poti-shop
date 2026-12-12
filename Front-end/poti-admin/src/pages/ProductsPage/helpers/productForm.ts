@@ -1,21 +1,26 @@
-import type { en } from '@/i18n/locales/en'
-import type { Product, ProductInput, Gender, ProductCategory } from '@/types/product'
+import type { en } from '@/i18n/locales/en';
+import type {
+  Product,
+  ProductInput,
+  Gender,
+  ProductCategory,
+} from '@/types/product';
 
-export type ProductFormErrorKey = keyof typeof en.productForm.errors
+export type ProductFormErrorKey = keyof typeof en.productForm.errors;
 
 export interface ProductFormValues {
-  name: string
-  brand: string
-  category: ProductCategory
-  gender: Gender
-  price: string
-  oldPrice: string
-  colors: string
-  sizes: number[]
-  images: string
-  description: string
-  isTrending: boolean
-  isNew: boolean
+  name: string;
+  brand: string;
+  category: ProductCategory;
+  gender: Gender;
+  price: string;
+  oldPrice: string;
+  colors: string;
+  sizes: number[];
+  images: string;
+  description: string;
+  isTrending: boolean;
+  isNew: boolean;
 }
 
 export const emptyProductForm: ProductFormValues = {
@@ -31,7 +36,7 @@ export const emptyProductForm: ProductFormValues = {
   description: '',
   isTrending: false,
   isNew: true,
-}
+};
 
 export const toFormValues = (product: Product): ProductFormValues => ({
   name: product.name,
@@ -46,13 +51,13 @@ export const toFormValues = (product: Product): ProductFormValues => ({
   description: product.description,
   isTrending: product.isTrending,
   isNew: product.isNew,
-})
+});
 
 const splitList = (value: string, separator: RegExp) =>
   value
     .split(separator)
     .map((item) => item.trim())
-    .filter(Boolean)
+    .filter(Boolean);
 
 export const toProductInput = (values: ProductFormValues): ProductInput => ({
   name: values.name.trim(),
@@ -67,16 +72,18 @@ export const toProductInput = (values: ProductFormValues): ProductInput => ({
   description: values.description.trim(),
   isTrending: values.isTrending,
   isNew: values.isNew,
-})
+});
 
 export const validateProductForm = (values: ProductFormValues) => {
-  const errors: Partial<Record<keyof ProductFormValues, ProductFormErrorKey>> = {}
-  const price = Number(values.price)
-  if (!values.name.trim()) errors.name = 'nameRequired'
-  if (!values.brand.trim()) errors.brand = 'brandRequired'
-  if (!(price > 0)) errors.price = 'priceInvalid'
-  if (values.oldPrice && !(Number(values.oldPrice) > price)) errors.oldPrice = 'oldPriceInvalid'
-  if (!values.sizes.length) errors.sizes = 'sizesRequired'
-  if (!splitList(values.images, /\n/).length) errors.images = 'imagesRequired'
-  return errors
-}
+  const errors: Partial<Record<keyof ProductFormValues, ProductFormErrorKey>> =
+    {};
+  const price = Number(values.price);
+  if (!values.name.trim()) errors.name = 'nameRequired';
+  if (!values.brand.trim()) errors.brand = 'brandRequired';
+  if (!(price > 0)) errors.price = 'priceInvalid';
+  if (values.oldPrice && !(Number(values.oldPrice) > price))
+    errors.oldPrice = 'oldPriceInvalid';
+  if (!values.sizes.length) errors.sizes = 'sizesRequired';
+  if (!splitList(values.images, /\n/).length) errors.images = 'imagesRequired';
+  return errors;
+};

@@ -1,0 +1,41 @@
+name: Maintenance mode
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Turn the "site unavailable" page on or off
+        required: true
+        type: choice
+        options:
+          - 'on'
+          - 'off'
+          - status
+
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
+jobs:
+  maintenance:
+    name: Maintenance ${{ inputs.mode }}
+    runs-on: ubuntu-latest
+    environment: production
+    defaults:
+      run:
+        working-directory: Front-end/shoes_market_fe
+    env:
+      MODE: ${{ inputs.mode }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/ssh-setup
+        with:
+          host: ${{ vars.SERVER_HOST || '207.180.204.62' }}
+          user: ${{ secrets.SERVER_USER }}
+          port: ${{ secrets.SERVER_SSH_PORT || '22' }}
+          key: ${{ secrets.SERVER_SSH_KEY }}
+      - name: Switch maintenance mode
+        run: $SSH "bash -s -- '$MODE'" < deploy/maintenance.sh
+      - name: Clean up SSH key
+        if: always()
+        run: rm -f ~/.ssh/deployKey

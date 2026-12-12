@@ -9,12 +9,12 @@ The **marketplace** microservice of Shoes Market (NestJS 12).
 
 ## Images
 
-| Method | Path | |
-| --- | --- | --- |
-| POST | `/api/marketplace/images` | multipart field `file` → `{ key, url, contentType, size }` |
-| POST | `/api/marketplace/images/batch` | multipart field `files` (up to 10) |
-| GET | `/api/marketplace/images/:name` | streams the image |
-| DELETE | `/api/marketplace/images/:name` | 204 |
+| Method | Path                            |                                                            |
+| ------ | ------------------------------- | ---------------------------------------------------------- |
+| POST   | `/api/marketplace/images`       | multipart field `file` → `{ key, url, contentType, size }` |
+| POST   | `/api/marketplace/images/batch` | multipart field `files` (up to 10)                         |
+| GET    | `/api/marketplace/images/:name` | streams the image                                          |
+| DELETE | `/api/marketplace/images/:name` | 204                                                        |
 
 JPEG, PNG, WebP, GIF, AVIF; 5 MB max. Stored in S3-compatible storage (`S3_*` variables).
 

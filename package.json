@@ -1,0 +1,12 @@
+{
+  "name": "poti-shop",
+  "private": true,
+  "description": "Repo-wide tooling (formatting) for the Poti Shop monorepo",
+  "scripts": {
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "prettier": "^3.10.2"
+  }
+}

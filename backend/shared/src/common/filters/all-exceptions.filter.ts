@@ -28,9 +28,13 @@ export class AllExceptionsFilter implements ExceptionFilter {
         ? exception.getStatus()
         : HttpStatus.INTERNAL_SERVER_ERROR;
     const body =
-      exception instanceof HttpException ? exception.getResponse() : 'Internal server error';
+      exception instanceof HttpException
+        ? exception.getResponse()
+        : 'Internal server error';
     const message =
-      typeof body === 'string' ? body : ((body as { message?: unknown }).message ?? body);
+      typeof body === 'string'
+        ? body
+        : ((body as { message?: unknown }).message ?? body);
 
     if (status >= 500) {
       this.logger.error(

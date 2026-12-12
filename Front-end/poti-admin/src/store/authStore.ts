@@ -1,12 +1,12 @@
-import { create } from 'zustand'
-import { persist } from 'zustand/middleware'
-import type { AdminSession } from '@/types/user'
+import { create } from 'zustand';
+import { persist } from 'zustand/middleware';
+import type { AdminSession } from '@/types/user';
 
 interface AuthState {
-  token: string | null
-  admin: AdminSession['admin'] | null
-  setSession: (session: AdminSession) => void
-  logout: () => void
+  token: string | null;
+  admin: AdminSession['admin'] | null;
+  setSession: (session: AdminSession) => void;
+  logout: () => void;
 }
 
 export const useAuthStore = create<AuthState>()(
@@ -19,4 +19,4 @@ export const useAuthStore = create<AuthState>()(
     }),
     { name: 'potiAdminAuth' },
   ),
-)
+);

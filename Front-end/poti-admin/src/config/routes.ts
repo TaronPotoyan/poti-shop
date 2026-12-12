@@ -4,4 +4,4 @@ export const routes = {
   orders: '/orders',
   users: '/users',
   login: '/login',
-}
+};

@@ -11,7 +11,11 @@ export class RedisService {
     return raw === null ? null : (JSON.parse(raw) as T);
   }
 
-  async setJson(key: string, value: unknown, ttlSeconds?: number): Promise<void> {
+  async setJson(
+    key: string,
+    value: unknown,
+    ttlSeconds?: number,
+  ): Promise<void> {
     const raw = JSON.stringify(value);
     if (ttlSeconds) {
       await this.client.set(key, raw, 'EX', ttlSeconds);
@@ -20,7 +24,11 @@ export class RedisService {
     }
   }
 
-  async wrap<T>(key: string, ttlSeconds: number, factory: () => Promise<T>): Promise<T> {
+  async wrap<T>(
+    key: string,
+    ttlSeconds: number,
+    factory: () => Promise<T>,
+  ): Promise<T> {
     const cached = await this.getJson<T>(key);
     if (cached !== null) {
       return cached;
@@ -41,7 +49,13 @@ export class RedisService {
   async delByPrefix(prefix: string): Promise<void> {
     let cursor = '0';
     do {
-      const [next, keys] = await this.client.scan(cursor, 'MATCH', `${prefix}*`, 'COUNT', 200);
+      const [next, keys] = await this.client.scan(
+        cursor,
+        'MATCH',
+        `${prefix}*`,
+        'COUNT',
+        200,
+      );
       cursor = next;
       if (keys.length) {
         await this.client.del(...keys);

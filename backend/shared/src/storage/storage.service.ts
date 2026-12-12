@@ -2,7 +2,13 @@ import { Readable } from 'node:stream';
 import { randomUUID } from 'node:crypto';
 import { ConfigService } from '@nestjs/config';
 import { S3_CLIENT } from './storage.constants';
-import { Inject, Injectable, Logger, NotFoundException, OnModuleInit } from '@nestjs/common';
+import {
+  Inject,
+  Injectable,
+  Logger,
+  NotFoundException,
+  OnModuleInit,
+} from '@nestjs/common';
 import {
   CreateBucketCommand,
   DeleteObjectCommand,
@@ -45,7 +51,9 @@ export class StorageService implements OnModuleInit {
     config: ConfigService,
   ) {
     this.bucket = config.getOrThrow<string>('S3_BUCKET');
-    const base = config.get<string>('S3_PUBLIC_URL') ?? config.getOrThrow<string>('S3_ENDPOINT');
+    const base =
+      config.get<string>('S3_PUBLIC_URL') ??
+      config.getOrThrow<string>('S3_ENDPOINT');
     this.publicUrl = `${base.replace(/\/$/, '')}/${this.bucket}`;
   }
 
@@ -99,12 +107,19 @@ export class StorageService implements OnModuleInit {
         CacheControl: 'public, max-age=31536000, immutable',
       }),
     );
-    return { key, url: this.getUrl(key), contentType: file.mimetype, size: file.size };
+    return {
+      key,
+      url: this.getUrl(key),
+      contentType: file.mimetype,
+      size: file.size,
+    };
   }
 
   async download(key: string): Promise<FileStream> {
     try {
-      const result = await this.s3.send(new GetObjectCommand({ Bucket: this.bucket, Key: key }));
+      const result = await this.s3.send(
+        new GetObjectCommand({ Bucket: this.bucket, Key: key }),
+      );
       return {
         body: result.Body as Readable,
         contentType: result.ContentType ?? 'application/octet-stream',
@@ -119,7 +134,9 @@ export class StorageService implements OnModuleInit {
   }
 
   async delete(key: string): Promise<void> {
-    await this.s3.send(new DeleteObjectCommand({ Bucket: this.bucket, Key: key }));
+    await this.s3.send(
+      new DeleteObjectCommand({ Bucket: this.bucket, Key: key }),
+    );
   }
 
   getUrl(key: string): string {

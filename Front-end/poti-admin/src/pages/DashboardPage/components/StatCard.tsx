@@ -1,10 +1,10 @@
-import type { ComponentType, SVGProps } from 'react'
+import type { ComponentType, SVGProps } from 'react';
 
 interface StatCardProps {
-  label: string
-  value: string
-  hint?: string
-  icon: ComponentType<SVGProps<SVGSVGElement>>
+  label: string;
+  value: string;
+  hint?: string;
+  icon: ComponentType<SVGProps<SVGSVGElement>>;
 }
 
 export const StatCard = ({ label, value, hint, icon: Icon }: StatCardProps) => (
@@ -15,7 +15,9 @@ export const StatCard = ({ label, value, hint, icon: Icon }: StatCardProps) => (
         <Icon className="size-5" />
       </span>
     </div>
-    <p className="mt-3 text-2xl font-bold tracking-tight tabular-nums">{value}</p>
+    <p className="mt-3 text-2xl font-bold tracking-tight tabular-nums">
+      {value}
+    </p>
     {hint && <p className="mt-1 text-xs text-content-muted">{hint}</p>}
   </div>
-)
+);

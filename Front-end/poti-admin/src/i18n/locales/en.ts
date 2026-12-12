@@ -72,7 +72,8 @@ export const en = {
     deleteName: 'Delete {{name}}',
     deleteTitle: 'Delete product',
     deleteConfirm: 'Delete',
-    deleteMessage: '"{{name}}" will be removed from the catalog. This cannot be undone.',
+    deleteMessage:
+      '"{{name}}" will be removed from the catalog. This cannot be undone.',
     created: 'Product created',
     saved: 'Product saved',
     deleted: 'Product deleted',
@@ -133,7 +134,8 @@ export const en = {
     changeStatus: 'Change status',
     updateStatus: 'Update status',
     cancelAndRefund: 'Cancel & refund',
-    cancelWarning: "Cancelling refunds {{amount}} to the customer's balance. This cannot be undone.",
+    cancelWarning:
+      "Cancelling refunds {{amount}} to the customer's balance. This cannot be undone.",
     cancelledNote: 'This order was cancelled and the customer was refunded.',
     statusUpdated: 'Order status updated',
     cancelledToast: 'Order cancelled, {{name}} refunded',
@@ -159,7 +161,8 @@ export const en = {
   },
   users: {
     title: 'Customers',
-    subtitle: 'Review accounts, adjust {{currency}} balances and block abusive users.',
+    subtitle:
+      'Review accounts, adjust {{currency}} balances and block abusive users.',
     searchPlaceholder: 'Search by name, email or ID',
     empty: 'No customers found',
     columns: {
@@ -220,8 +223,10 @@ export const en = {
     balanceNegative: 'Balance cannot go below 0',
     cannotBlockSelf: 'You cannot block yourself',
   },
-}
+};
 
-type DeepStringRecord<T> = { [Key in keyof T]: T[Key] extends string ? string : DeepStringRecord<T[Key]> }
+type DeepStringRecord<T> = {
+  [Key in keyof T]: T[Key] extends string ? string : DeepStringRecord<T[Key]>;
+};
 
-export type TranslationResources = DeepStringRecord<typeof en>
+export type TranslationResources = DeepStringRecord<typeof en>;

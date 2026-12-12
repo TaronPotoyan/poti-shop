@@ -7,20 +7,20 @@ Published to **GitHub Packages** as `@taronpotoyan/shoes-market-shared`.
 
 ## What's inside
 
-| Export | What it is |
-| --- | --- |
-| `SERVICES`, `QUEUES` | RabbitMQ client tokens and the queue each service consumes |
-| `EVENTS`, `COMMANDS` | Message patterns (events = `emit`, commands = `send`) |
-| `UserRole`, `OrderStatus`, `TransactionStatus`, `Currency` | Shared enums |
-| `createEvent()`, `EventEnvelope`, `*Payload`, `*Event` | Event envelope (with `eventId` for de-duplication) and payload types |
-| `UserPublic`, `ReserveStockRequest/Response`, ... | Request/response contracts |
-| `RmqModule.register(...)` | Registers RabbitMQ `ClientProxy`s by service |
-| `RmqAckInterceptor` | Manual ack on success, nack (no requeue) on failure |
-| `sendCommand()`, `rpcError()` | Request/response with timeout; remote errors become `HttpException`s |
-| `RedisModule`, `RedisService` | Global ioredis client: JSON cache, cache-aside `wrap`, `claimOnce` for idempotency |
-| `AuthModule`, `JwtAuthGuard`, `RolesGuard`, `@Roles`, `@Public`, `@CurrentUser` | JWT auth shared by all services |
-| `AllExceptionsFilter`, `LoggingInterceptor`, `PaginationQueryDto` | Common HTTP plumbing |
-| `bootstrapService()` | Starts a hybrid HTTP + RabbitMQ app with sane defaults |
+| Export                                                                          | What it is                                                                         |
+| ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `SERVICES`, `QUEUES`                                                            | RabbitMQ client tokens and the queue each service consumes                         |
+| `EVENTS`, `COMMANDS`                                                            | Message patterns (events = `emit`, commands = `send`)                              |
+| `UserRole`, `OrderStatus`, `TransactionStatus`, `Currency`                      | Shared enums                                                                       |
+| `createEvent()`, `EventEnvelope`, `*Payload`, `*Event`                          | Event envelope (with `eventId` for de-duplication) and payload types               |
+| `UserPublic`, `ReserveStockRequest/Response`, ...                               | Request/response contracts                                                         |
+| `RmqModule.register(...)`                                                       | Registers RabbitMQ `ClientProxy`s by service                                       |
+| `RmqAckInterceptor`                                                             | Manual ack on success, nack (no requeue) on failure                                |
+| `sendCommand()`, `rpcError()`                                                   | Request/response with timeout; remote errors become `HttpException`s               |
+| `RedisModule`, `RedisService`                                                   | Global ioredis client: JSON cache, cache-aside `wrap`, `claimOnce` for idempotency |
+| `AuthModule`, `JwtAuthGuard`, `RolesGuard`, `@Roles`, `@Public`, `@CurrentUser` | JWT auth shared by all services                                                    |
+| `AllExceptionsFilter`, `LoggingInterceptor`, `PaginationQueryDto`               | Common HTTP plumbing                                                               |
+| `bootstrapService()`                                                            | Starts a hybrid HTTP + RabbitMQ app with sane defaults                             |
 
 ## Using it in a service
 

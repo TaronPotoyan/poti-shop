@@ -3,14 +3,14 @@
 Local development workspace (npm workspaces), docker-compose and Kubernetes manifests
 for the Shoes Market microservices. Each service is its own repository:
 
-| Folder | Repository | Port | Database |
-| --- | --- | --- | --- |
-| `shared/` | `shoes-market-shared` (npm package `@taronpotoyan/shoes-market-shared`) | – | – |
-| `users/` | `shoes-market-users` | 3001 | Postgres `users` |
-| `marketplace/` | `shoes-market-marketplace` | 3002 | MongoDB `marketplace` + S3 images |
-| `orders/` | `shoes-market-orders` | 3003 | Postgres `orders` |
-| `transactions/` | `shoes-market-transactions` | 3004 | Postgres `transactions` |
-| `notifications/` | `shoes-market-notifications` | 3005 | MongoDB `notifications` |
+| Folder           | Repository                                                              | Port | Database                          |
+| ---------------- | ----------------------------------------------------------------------- | ---- | --------------------------------- |
+| `shared/`        | `shoes-market-shared` (npm package `@taronpotoyan/shoes-market-shared`) | –    | –                                 |
+| `users/`         | `shoes-market-users`                                                    | 3001 | Postgres `users`                  |
+| `marketplace/`   | `shoes-market-marketplace`                                              | 3002 | MongoDB `marketplace` + S3 images |
+| `orders/`        | `shoes-market-orders`                                                   | 3003 | Postgres `orders`                 |
+| `transactions/`  | `shoes-market-transactions`                                             | 3004 | Postgres `transactions`           |
+| `notifications/` | `shoes-market-notifications`                                            | 3005 | MongoDB `notifications`           |
 
 Each service uses Redis, consumes its own RabbitMQ queue (`<name>_queue`), serves its
 HTTP API under `/api/<name>` and has `GET /health`.
@@ -29,16 +29,16 @@ In the workspace the services use `shared/` from source (symlinked), so a change
 in `shared/src` is picked up right away; in CI and Docker they install the
 published package from GitHub Packages.
 
-| Script | |
-| --- | --- |
-| `npm run dev:<service>` | one service in watch mode (run `npm run dev -w @taronpotoyan/shoes-market-shared` alongside it if you edit shared) |
-| `npm run build` / `lint` / `test` | across every workspace |
-| `npm run apps:up` | build and run the services in Docker too (needs `NODE_AUTH_TOKEN`) |
-| `npm run infra:down` | stop the containers |
+| Script                            |                                                                                                                    |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `npm run dev:<service>`           | one service in watch mode (run `npm run dev -w @taronpotoyan/shoes-market-shared` alongside it if you edit shared) |
+| `npm run build` / `lint` / `test` | across every workspace                                                                                             |
+| `npm run apps:up`                 | build and run the services in Docker too (needs `NODE_AUTH_TOKEN`)                                                 |
+| `npm run infra:down`              | stop the containers                                                                                                |
 
-| UI | URL |
-| --- | --- |
-| RabbitMQ | http://localhost:15672 (guest / guest) |
+| UI                  | URL                                             |
+| ------------------- | ----------------------------------------------- |
+| RabbitMQ            | http://localhost:15672 (guest / guest)          |
 | S3 console (RustFS) | http://localhost:9001 (minioadmin / minioadmin) |
 
 ## Images
@@ -60,10 +60,10 @@ JPEG, PNG, WebP, GIF and AVIF are accepted, up to 5 MB each (checked by content,
 Kustomize, namespace `poti`: Postgres, MongoDB, Redis, RabbitMQ, S3 (StatefulSets),
 the 5 services, the storefront (`shop`) and `admin` React apps, and an nginx Ingress:
 
-| Host | `/` | `/api/<service>` | `/shoes-market-images` |
-| --- | --- | --- | --- |
-| `poti.local` | shop | backend service | S3 bucket |
-| `admin.poti.local` | admin | backend service | S3 bucket |
+| Host               | `/`   | `/api/<service>` | `/shoes-market-images` |
+| ------------------ | ----- | ---------------- | ---------------------- |
+| `poti.local`       | shop  | backend service  | S3 bucket              |
+| `admin.poti.local` | admin | backend service  | S3 bucket              |
 
 ### minikube
 

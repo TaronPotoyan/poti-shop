@@ -1,4 +1,4 @@
-import type { TranslationResources } from './en'
+import type { TranslationResources } from './en';
 
 export const ru: TranslationResources = {
   common: {
@@ -74,7 +74,8 @@ export const ru: TranslationResources = {
     deleteName: 'Удалить {{name}}',
     deleteTitle: 'Удалить товар',
     deleteConfirm: 'Удалить',
-    deleteMessage: '«{{name}}» будет удалён из каталога. Это действие нельзя отменить.',
+    deleteMessage:
+      '«{{name}}» будет удалён из каталога. Это действие нельзя отменить.',
     created: 'Товар создан',
     saved: 'Товар сохранён',
     deleted: 'Товар удалён',
@@ -135,7 +136,8 @@ export const ru: TranslationResources = {
     changeStatus: 'Изменить статус',
     updateStatus: 'Обновить статус',
     cancelAndRefund: 'Отменить и вернуть',
-    cancelWarning: 'При отмене {{amount}} вернётся на баланс покупателя. Это действие нельзя отменить.',
+    cancelWarning:
+      'При отмене {{amount}} вернётся на баланс покупателя. Это действие нельзя отменить.',
     cancelledNote: 'Заказ отменён, средства возвращены покупателю.',
     statusUpdated: 'Статус заказа обновлён',
     cancelledToast: 'Заказ отменён, средства возвращены: {{name}}',
@@ -161,7 +163,8 @@ export const ru: TranslationResources = {
   },
   users: {
     title: 'Покупатели',
-    subtitle: 'Просматривайте аккаунты, меняйте баланс {{currency}} и блокируйте нарушителей.',
+    subtitle:
+      'Просматривайте аккаунты, меняйте баланс {{currency}} и блокируйте нарушителей.',
     searchPlaceholder: 'Поиск по имени, почте или ID',
     empty: 'Покупатели не найдены',
     columns: {
@@ -182,7 +185,8 @@ export const ru: TranslationResources = {
     blockName: 'Заблокировать {{name}}',
     unblockName: 'Разблокировать {{name}}',
     blockTitle: 'Заблокировать покупателя',
-    blockMessage: '{{name}} больше не сможет входить в аккаунт и оформлять заказы.',
+    blockMessage:
+      '{{name}} больше не сможет входить в аккаунт и оформлять заказы.',
     updated: 'Пользователь обновлён',
     balanceUpdated: 'Баланс обновлён',
   },
@@ -222,4 +226,4 @@ export const ru: TranslationResources = {
     balanceNegative: 'Баланс не может быть меньше 0',
     cannotBlockSelf: 'Нельзя заблокировать самого себя',
   },
-}
+};

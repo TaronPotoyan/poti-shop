@@ -26,10 +26,10 @@ Demo admin (mock API): `admin@poti.am` / `admin1234`
 
 ## Environment
 
-| Variable | Description |
-| --- | --- |
+| Variable            | Description                                                                                             |
+| ------------------- | ------------------------------------------------------------------------------------------------------- |
 | `VITE_USE_MOCK_API` | anything other than `false` uses the in-browser mock API (data in `localStorage` key `potiAdminMockDb`) |
-| `VITE_API_BASE_URL` | Backend base URL |
+| `VITE_API_BASE_URL` | Backend base URL                                                                                        |
 
 ## Backend contract
 

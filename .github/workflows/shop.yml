@@ -1,0 +1,164 @@
+name: Shop frontend
+
+on:
+  push:
+    branches: [main]
+    paths:
+      [
+        'Front-end/shoes_market_fe/**',
+        '.github/workflows/shop.yml',
+        '.github/actions/**',
+      ]
+  pull_request:
+    branches: [main]
+    paths:
+      [
+        'Front-end/shoes_market_fe/**',
+        '.github/workflows/shop.yml',
+        '.github/actions/**',
+      ]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  REGISTRY: ghcr.io
+  APP_DIR: Front-end/shoes_market_fe
+  CONTAINER_NAME: poti-shop-fe
+
+jobs:
+  quality:
+    name: Lint, typecheck & build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Front-end/shoes_market_fe
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: Front-end/shoes_market_fe/.nvmrc
+          cache: npm
+          cache-dependency-path: Front-end/shoes_market_fe/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+
+  docker:
+    name: Build & push image
+    needs: quality
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      image: ${{ steps.image.outputs.tagged }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: image
+        run: |
+          name="${REGISTRY}/${GITHUB_REPOSITORY_OWNER,,}/poti-shop-armenia"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "tagged=$name:sha-${GITHUB_SHA}" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: ${{ env.APP_DIR }}
+          push: true
+          tags: |
+            ${{ steps.image.outputs.tagged }}
+            ${{ steps.image.outputs.name }}:latest
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+          build-args: |
+            VITE_USE_MOCK_API=${{ vars.VITE_USE_MOCK_API || 'true' }}
+            VITE_API_BASE_URL=${{ vars.VITE_API_BASE_URL || 'http://207.180.204.62:8000/api' }}
+            VITE_FEATURE_AI_TRY_ON=${{ vars.VITE_FEATURE_AI_TRY_ON || 'false' }}
+          cache-from: type=gha,scope=shop
+          cache-to: type=gha,mode=max,scope=shop
+
+  # Plain Docker deploy (gateway + maintenance page). Turn off with SHOP_DOCKER_DEPLOY=false.
+  deploy:
+    name: Deploy to server (Docker)
+    needs: docker
+    if: github.ref == 'refs/heads/main' && vars.SHOP_DOCKER_DEPLOY != 'false'
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: http://${{ vars.SERVER_HOST || '207.180.204.62' }}:${{ vars.PUBLIC_PORT || '8080' }}
+    permissions:
+      contents: read
+      packages: read
+    concurrency:
+      group: production-deploy
+      cancel-in-progress: false
+    defaults:
+      run:
+        working-directory: Front-end/shoes_market_fe
+    env:
+      SERVER_HOST: ${{ vars.SERVER_HOST || '207.180.204.62' }}
+      PUBLIC_PORT: ${{ vars.PUBLIC_PORT || '8080' }}
+      IMAGE: ${{ needs.docker.outputs.image }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/ssh-setup
+        with:
+          host: ${{ vars.SERVER_HOST || '207.180.204.62' }}
+          user: ${{ secrets.SERVER_USER }}
+          port: ${{ secrets.SERVER_SSH_PORT || '22' }}
+          key: ${{ secrets.SERVER_SSH_KEY }}
+      - name: Log in to registry on server
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | $SSH "docker login $REGISTRY -u ${{ github.actor }} --password-stdin"
+      - name: Upload gateway and maintenance page
+        run: tar -C deploy/gateway -czf - . | $SSH 'mkdir -p "$HOME/poti-shop/gateway" && tar -xzf - -C "$HOME/poti-shop/gateway"'
+      - name: Deploy containers
+        run: $SSH "IMAGE='$IMAGE' CONTAINER_NAME='$CONTAINER_NAME' PUBLIC_PORT='$PUBLIC_PORT' REGISTRY='$REGISTRY' bash -s" < deploy/deploy.sh
+      - name: Smoke test
+        run: |
+          for _ in $(seq 1 30); do
+            if curl -fsS "http://$SERVER_HOST:$PUBLIC_PORT/healthz" >/dev/null; then
+              echo "Site is up"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "Site did not respond in time" >&2
+          exit 1
+      - name: Clean up SSH key
+        if: always()
+        run: rm -f ~/.ssh/deployKey
+
+  deploy-k8s:
+    name: Deploy to Kubernetes
+    needs: docker
+    if: github.ref == 'refs/heads/main' && vars.K8S_DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    environment: production
+    concurrency:
+      group: k8s-deploy-shop
+      cancel-in-progress: false
+    env:
+      KUBECTL: ${{ vars.KUBECTL || 'kubectl' }}
+      IMAGE: ${{ needs.docker.outputs.image }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/ssh-setup
+        with:
+          host: ${{ vars.SERVER_HOST || '207.180.204.62' }}
+          user: ${{ secrets.SERVER_USER }}
+          port: ${{ secrets.SERVER_SSH_PORT || '22' }}
+          key: ${{ secrets.SERVER_SSH_KEY }}
+      - name: Roll out the new image
+        run: $SSH "$KUBECTL -n poti set image deployment/shop shop=$IMAGE && $KUBECTL -n poti rollout status deployment/shop --timeout=180s"
+      - name: Clean up SSH key
+        if: always()
+        run: rm -f ~/.ssh/deployKey

@@ -1,12 +1,13 @@
-import type { UserListParams } from '@/types/user'
-import type { OrderListParams } from '@/types/order'
-import type { AdminProductListParams } from '@/types/product'
+import type { UserListParams } from '@/types/user';
+import type { OrderListParams } from '@/types/order';
+import type { AdminProductListParams } from '@/types/product';
 
 export const queryKeys = {
   stats: ['stats'] as const,
   products: {
     all: ['products'] as const,
-    list: (params: AdminProductListParams) => ['products', 'list', params] as const,
+    list: (params: AdminProductListParams) =>
+      ['products', 'list', params] as const,
   },
   orders: {
     all: ['orders'] as const,
@@ -16,4 +17,4 @@ export const queryKeys = {
     all: ['users'] as const,
     list: (params: UserListParams) => ['users', 'list', params] as const,
   },
-}
+};

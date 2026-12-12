@@ -1,18 +1,23 @@
-import { cn } from '@/helpers/cn'
-import type { SelectHTMLAttributes } from 'react'
-import { Field, fieldClasses } from '@/components/Input/Input'
+import { cn } from '@/helpers/cn';
+import type { SelectHTMLAttributes } from 'react';
+import { Field, fieldClasses } from '@/components/Input/Input';
 
 interface SelectOption {
-  value: string
-  label: string
+  value: string;
+  label: string;
 }
 
 interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
-  label?: string
-  options: SelectOption[]
+  label?: string;
+  options: SelectOption[];
 }
 
-export const Select = ({ label, options, className, ...props }: SelectProps) => (
+export const Select = ({
+  label,
+  options,
+  className,
+  ...props
+}: SelectProps) => (
   <Field label={label} className={className}>
     {(id) => (
       <select id={id} className={cn(fieldClasses, 'pr-8')} {...props}>
@@ -24,4 +29,4 @@ export const Select = ({ label, options, className, ...props }: SelectProps) => 
       </select>
     )}
   </Field>
-)
+);

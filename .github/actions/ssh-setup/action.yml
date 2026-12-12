@@ -1,0 +1,26 @@
+name: SSH to the server
+description: Writes the deploy key, trusts the host and exports $SSH for later steps.
+inputs:
+  host: { required: true, description: Server address }
+  user: { required: true, description: SSH user }
+  port: { required: false, default: '22', description: SSH port }
+  key: { required: true, description: Private SSH key }
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        KEY: ${{ inputs.key }}
+        HOST: ${{ inputs.host }}
+        USER_NAME: ${{ inputs.user }}
+        PORT: ${{ inputs.port }}
+      run: |
+        if [ -z "$KEY" ] || [ -z "$HOST" ] || [ -z "$USER_NAME" ]; then
+          echo "Set SERVER_SSH_KEY, SERVER_USER (secrets) and SERVER_HOST (variable)" >&2
+          exit 1
+        fi
+        install -m 700 -d ~/.ssh
+        printf '%s\n' "$KEY" > ~/.ssh/deployKey
+        chmod 600 ~/.ssh/deployKey
+        ssh-keyscan -p "$PORT" -H "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
+        echo "SSH=ssh -i $HOME/.ssh/deployKey -p $PORT $USER_NAME@$HOST" >> "$GITHUB_ENV"

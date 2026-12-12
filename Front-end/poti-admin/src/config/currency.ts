@@ -3,4 +3,4 @@ export const currency = {
   shortName: 'PC',
   usdRate: 1,
   amdPerUsd: 387,
-}
+};

@@ -1,38 +1,41 @@
-import { useTranslation } from 'react-i18next'
-import { useState } from 'react'
-import { cn } from '@/helpers/cn'
-import { Logo } from '@/components/Logo/Logo'
-import { useAuthStore } from '@/store/authStore'
-import { navigationLinks } from './navigationLinks'
-import { useQueryClient } from '@tanstack/react-query'
-import { NavLink, Outlet, useLocation } from 'react-router-dom'
-import { ThemeToggle } from '@/components/ThemeToggle/ThemeToggle'
-import { LanguageSwitcher } from '@/components/LanguageSwitcher/LanguageSwitcher'
-import { LogoutIcon, MenuIcon, CloseIcon } from '@/components/Icons/Icons'
+import { useTranslation } from 'react-i18next';
+import { useState } from 'react';
+import { cn } from '@/helpers/cn';
+import { Logo } from '@/components/Logo/Logo';
+import { useAuthStore } from '@/store/authStore';
+import { navigationLinks } from './navigationLinks';
+import { useQueryClient } from '@tanstack/react-query';
+import { NavLink, Outlet, useLocation } from 'react-router-dom';
+import { ThemeToggle } from '@/components/ThemeToggle/ThemeToggle';
+import { LanguageSwitcher } from '@/components/LanguageSwitcher/LanguageSwitcher';
+import { LogoutIcon, MenuIcon, CloseIcon } from '@/components/Icons/Icons';
 
 export const Layout = () => {
-  const { t } = useTranslation()
-  const [isSidebarOpen, setIsSidebarOpen] = useState(false)
-  const [lastPathname, setLastPathname] = useState('')
-  const { pathname } = useLocation()
-  const admin = useAuthStore((state) => state.admin)
-  const logout = useAuthStore((state) => state.logout)
-  const queryClient = useQueryClient()
+  const { t } = useTranslation();
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [lastPathname, setLastPathname] = useState('');
+  const { pathname } = useLocation();
+  const admin = useAuthStore((state) => state.admin);
+  const logout = useAuthStore((state) => state.logout);
+  const queryClient = useQueryClient();
 
   if (pathname !== lastPathname) {
-    setLastPathname(pathname)
-    setIsSidebarOpen(false)
+    setLastPathname(pathname);
+    setIsSidebarOpen(false);
   }
 
   const handleLogout = () => {
-    logout()
-    queryClient.clear()
-  }
+    logout();
+    queryClient.clear();
+  };
 
   return (
     <div className="min-h-screen lg:pl-64">
       {isSidebarOpen && (
-        <div className="fixed inset-0 z-30 animate-fade-in bg-black/40 lg:hidden" onClick={() => setIsSidebarOpen(false)} />
+        <div
+          className="fixed inset-0 z-30 animate-fade-in bg-black/40 lg:hidden"
+          onClick={() => setIsSidebarOpen(false)}
+        />
       )}
       <aside
         className={cn(
@@ -59,7 +62,9 @@ export const Layout = () => {
               className={({ isActive }) =>
                 cn(
                   'flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition',
-                  isActive ? 'bg-brand-soft text-brand' : 'text-content-muted hover:bg-surface-muted hover:text-content',
+                  isActive
+                    ? 'bg-brand-soft text-brand'
+                    : 'text-content-muted hover:bg-surface-muted hover:text-content',
                 )
               }
             >
@@ -75,7 +80,9 @@ export const Layout = () => {
             </div>
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-semibold">{admin?.name}</p>
-              <p className="truncate text-xs text-content-muted">{admin?.email}</p>
+              <p className="truncate text-xs text-content-muted">
+                {admin?.email}
+              </p>
             </div>
             <button
               onClick={handleLogout}
@@ -105,5 +112,5 @@ export const Layout = () => {
         <Outlet />
       </main>
     </div>
-  )
-}
+  );
+};

@@ -1,39 +1,48 @@
-import { useTranslation } from 'react-i18next'
-import type { ProductFormErrorKey } from '../helpers/productForm'
-import { cn } from '@/helpers/cn'
-import type { FormEvent } from 'react'
-import type { Product } from '@/types/product'
-import { Modal } from '@/components/Modal/Modal'
-import { Select } from '@/components/Select/Select'
-import { Button } from '@/components/Button/Button'
-import { useProductForm } from '../hooks/useProductForm'
-import { Field, Input, fieldClasses } from '@/components/Input/Input'
-import { allSizes, genders, productCategories } from '@/config/catalog'
+import { useTranslation } from 'react-i18next';
+import type { ProductFormErrorKey } from '../helpers/productForm';
+import { cn } from '@/helpers/cn';
+import type { FormEvent } from 'react';
+import type { Product } from '@/types/product';
+import { Modal } from '@/components/Modal/Modal';
+import { Select } from '@/components/Select/Select';
+import { Button } from '@/components/Button/Button';
+import { useProductForm } from '../hooks/useProductForm';
+import { Field, Input, fieldClasses } from '@/components/Input/Input';
+import { allSizes, genders, productCategories } from '@/config/catalog';
 
 interface ProductFormModalProps {
-  product: Product | null
-  onClose: () => void
+  product: Product | null;
+  onClose: () => void;
 }
 
-const formId = 'product-form'
+const formId = 'product-form';
 
-export const ProductFormModal = ({ product, onClose }: ProductFormModalProps) => {
-  const { values, errors, setField, toggleSize, submit, isSaving } = useProductForm(product, onClose)
-  const { t } = useTranslation()
-  const fieldError = (key?: ProductFormErrorKey) => key && t(`productForm.errors.${key}`)
-  const previewImage = values.images.split('\n').find((line) => line.trim())
+export const ProductFormModal = ({
+  product,
+  onClose,
+}: ProductFormModalProps) => {
+  const { values, errors, setField, toggleSize, submit, isSaving } =
+    useProductForm(product, onClose);
+  const { t } = useTranslation();
+  const fieldError = (key?: ProductFormErrorKey) =>
+    key && t(`productForm.errors.${key}`);
+  const previewImage = values.images.split('\n').find((line) => line.trim());
 
   const handleSubmit = (event: FormEvent) => {
-    event.preventDefault()
-    submit()
-  }
+    event.preventDefault();
+    submit();
+  };
 
   return (
     <Modal
       isOpen
       size="lg"
       onClose={onClose}
-      title={product ? t('productForm.editTitle', { name: product.name }) : t('productForm.newTitle')}
+      title={
+        product
+          ? t('productForm.editTitle', { name: product.name })
+          : t('productForm.newTitle')
+      }
       footer={
         <>
           <Button variant="secondary" onClick={onClose}>
@@ -45,26 +54,45 @@ export const ProductFormModal = ({ product, onClose }: ProductFormModalProps) =>
         </>
       }
     >
-      <form id={formId} onSubmit={handleSubmit} noValidate className="grid gap-4 sm:grid-cols-2">
+      <form
+        id={formId}
+        onSubmit={handleSubmit}
+        noValidate
+        className="grid gap-4 sm:grid-cols-2"
+      >
         <Input
           label={t('productForm.name')}
           value={values.name}
-          error={fieldError(errors.name)} onChange={(event) => setField('name', event.target.value)} />
+          error={fieldError(errors.name)}
+          onChange={(event) => setField('name', event.target.value)}
+        />
         <Input
           label={t('productForm.brand')}
           value={values.brand}
-          error={fieldError(errors.brand)} onChange={(event) => setField('brand', event.target.value)} />
+          error={fieldError(errors.brand)}
+          onChange={(event) => setField('brand', event.target.value)}
+        />
         <Select
           label={t('productForm.category')}
           value={values.category}
-          onChange={(event) => setField('category', event.target.value as Product['category'])}
-          options={productCategories.map((category) => ({ value: category, label: t(`categories.${category}`) }))}
+          onChange={(event) =>
+            setField('category', event.target.value as Product['category'])
+          }
+          options={productCategories.map((category) => ({
+            value: category,
+            label: t(`categories.${category}`),
+          }))}
         />
         <Select
           label={t('productForm.gender')}
           value={values.gender}
-          onChange={(event) => setField('gender', event.target.value as Product['gender'])}
-          options={genders.map((gender) => ({ value: gender, label: t(`genders.${gender}`) }))}
+          onChange={(event) =>
+            setField('gender', event.target.value as Product['gender'])
+          }
+          options={genders.map((gender) => ({
+            value: gender,
+            label: t(`genders.${gender}`),
+          }))}
         />
         <Input
           label={t('productForm.price')}
@@ -85,7 +113,11 @@ export const ProductFormModal = ({ product, onClose }: ProductFormModalProps) =>
           error={fieldError(errors.oldPrice)}
           onChange={(event) => setField('oldPrice', event.target.value)}
         />
-        <Field label={t('productForm.sizes')} error={fieldError(errors.sizes)} className="sm:col-span-2">
+        <Field
+          label={t('productForm.sizes')}
+          error={fieldError(errors.sizes)}
+          className="sm:col-span-2"
+        >
           {() => (
             <div className="flex flex-wrap gap-2">
               {allSizes.map((size) => (
@@ -106,10 +138,17 @@ export const ProductFormModal = ({ product, onClose }: ProductFormModalProps) =>
               ))}
               <button
                 type="button"
-                onClick={() => setField('sizes', values.sizes.length === allSizes.length ? [] : allSizes)}
+                onClick={() =>
+                  setField(
+                    'sizes',
+                    values.sizes.length === allSizes.length ? [] : allSizes,
+                  )
+                }
                 className="h-9 px-2 text-xs font-semibold text-brand hover:underline"
               >
-                {values.sizes.length === allSizes.length ? t('productForm.clear') : t('productForm.selectAll')}
+                {values.sizes.length === allSizes.length
+                  ? t('productForm.clear')
+                  : t('productForm.selectAll')}
               </button>
             </div>
           )}
@@ -125,7 +164,9 @@ export const ProductFormModal = ({ product, onClose }: ProductFormModalProps) =>
         <Field
           label={t('productForm.images')}
           hint={t('productForm.imagesHint')}
-          error={fieldError(errors.images)} className="sm:col-span-2">
+          error={fieldError(errors.images)}
+          className="sm:col-span-2"
+        >
           {(id) => (
             <div className="flex gap-3">
               <textarea
@@ -133,10 +174,18 @@ export const ProductFormModal = ({ product, onClose }: ProductFormModalProps) =>
                 rows={3}
                 value={values.images}
                 onChange={(event) => setField('images', event.target.value)}
-                className={cn(fieldClasses, 'h-auto flex-1 py-2 font-mono text-xs', errors.images && 'border-danger')}
+                className={cn(
+                  fieldClasses,
+                  'h-auto flex-1 py-2 font-mono text-xs',
+                  errors.images && 'border-danger',
+                )}
               />
               {previewImage && (
-                <img src={previewImage} alt={t('productForm.coverPreview')} className="size-20 shrink-0 rounded-xl bg-surface-muted object-cover" />
+                <img
+                  src={previewImage}
+                  alt={t('productForm.coverPreview')}
+                  className="size-20 shrink-0 rounded-xl bg-surface-muted object-cover"
+                />
               )}
             </div>
           )}
@@ -174,5 +223,5 @@ export const ProductFormModal = ({ product, onClose }: ProductFormModalProps) =>
         </div>
       </form>
     </Modal>
-  )
-}
+  );
+};

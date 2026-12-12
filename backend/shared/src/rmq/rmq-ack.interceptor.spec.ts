@@ -22,7 +22,9 @@ describe('RmqAckInterceptor', () => {
     const channel = { ack: vi.fn(), nack: vi.fn() };
     const message = { id: 1 };
     const next: CallHandler = { handle: () => of('ok') };
-    await expect(lastValueFrom(interceptor.intercept(rpcContext(channel, message), next))).resolves.toBe('ok');
+    await expect(
+      lastValueFrom(interceptor.intercept(rpcContext(channel, message), next)),
+    ).resolves.toBe('ok');
     expect(channel.ack).toHaveBeenCalledWith(message);
     expect(channel.nack).not.toHaveBeenCalled();
   });
@@ -30,8 +32,12 @@ describe('RmqAckInterceptor', () => {
   it('nacks without requeue when the handler fails', async () => {
     const channel = { ack: vi.fn(), nack: vi.fn() };
     const message = { id: 2 };
-    const next: CallHandler = { handle: () => throwError(() => new Error('boom')) };
-    await expect(lastValueFrom(interceptor.intercept(rpcContext(channel, message), next))).rejects.toThrow('boom');
+    const next: CallHandler = {
+      handle: () => throwError(() => new Error('boom')),
+    };
+    await expect(
+      lastValueFrom(interceptor.intercept(rpcContext(channel, message), next)),
+    ).rejects.toThrow('boom');
     expect(channel.nack).toHaveBeenCalledWith(message, false, false);
     expect(channel.ack).not.toHaveBeenCalled();
   });

@@ -1,5 +1,9 @@
 import { AppModule } from './app.module';
-import { QUEUES, SERVICES, bootstrapService } from '@taronpotoyan/shoes-market-shared';
+import {
+  QUEUES,
+  SERVICES,
+  bootstrapService,
+} from '@taronpotoyan/shoes-market-shared';
 
 void bootstrapService(AppModule, {
   serviceName: 'orders-service',

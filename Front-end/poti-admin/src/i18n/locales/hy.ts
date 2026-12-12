@@ -1,4 +1,4 @@
-import type { TranslationResources } from './en'
+import type { TranslationResources } from './en';
 
 export const hy: TranslationResources = {
   common: {
@@ -74,7 +74,8 @@ export const hy: TranslationResources = {
     deleteName: 'Ջնջել {{name}}',
     deleteTitle: 'Ջնջել ապրանքը',
     deleteConfirm: 'Ջնջել',
-    deleteMessage: '«{{name}}»-ը կհեռացվի կատալոգից։ Այս գործողությունը հնարավոր չէ հետարկել։',
+    deleteMessage:
+      '«{{name}}»-ը կհեռացվի կատալոգից։ Այս գործողությունը հնարավոր չէ հետարկել։',
     created: 'Ապրանքը ստեղծվեց',
     saved: 'Ապրանքը պահպանվեց',
     deleted: 'Ապրանքը ջնջվեց',
@@ -135,8 +136,10 @@ export const hy: TranslationResources = {
     changeStatus: 'Փոխել կարգավիճակը',
     updateStatus: 'Թարմացնել կարգավիճակը',
     cancelAndRefund: 'Չեղարկել և վերադարձնել',
-    cancelWarning: 'Չեղարկելիս {{amount}} կվերադարձվի հաճախորդի հաշվեկշռին։ Այս գործողությունը հնարավոր չէ հետարկել։',
-    cancelledNote: 'Այս պատվերը չեղարկվել է, և գումարը վերադարձվել է հաճախորդին։',
+    cancelWarning:
+      'Չեղարկելիս {{amount}} կվերադարձվի հաճախորդի հաշվեկշռին։ Այս գործողությունը հնարավոր չէ հետարկել։',
+    cancelledNote:
+      'Այս պատվերը չեղարկվել է, և գումարը վերադարձվել է հաճախորդին։',
     statusUpdated: 'Պատվերի կարգավիճակը թարմացվեց',
     cancelledToast: 'Պատվերը չեղարկվեց, գումարը վերադարձվեց {{name}}-ին',
   },
@@ -161,7 +164,8 @@ export const hy: TranslationResources = {
   },
   users: {
     title: 'Հաճախորդներ',
-    subtitle: 'Դիտեք հաշիվները, փոխեք {{currency}} հաշվեկշիռը և արգելափակեք խախտողներին։',
+    subtitle:
+      'Դիտեք հաշիվները, փոխեք {{currency}} հաշվեկշիռը և արգելափակեք խախտողներին։',
     searchPlaceholder: 'Որոնել ըստ անվան, էլ. փոստի կամ ID-ի',
     empty: 'Հաճախորդներ չեն գտնվել',
     columns: {
@@ -182,7 +186,8 @@ export const hy: TranslationResources = {
     blockName: 'Արգելափակել {{name}}-ին',
     unblockName: 'Ապաարգելափակել {{name}}-ին',
     blockTitle: 'Արգելափակել հաճախորդին',
-    blockMessage: '{{name}}-ն այլևս չի կարողանա մուտք գործել կամ պատվեր կատարել։',
+    blockMessage:
+      '{{name}}-ն այլևս չի կարողանա մուտք գործել կամ պատվեր կատարել։',
     updated: 'Օգտատերը թարմացվեց',
     balanceUpdated: 'Հաշվեկշիռը թարմացվեց',
   },
@@ -222,4 +227,4 @@ export const hy: TranslationResources = {
     balanceNegative: 'Հաշվեկշիռը չի կարող 0-ից պակաս լինել',
     cannotBlockSelf: 'Դուք չեք կարող արգելափակել ինքներդ ձեզ',
   },
-}
+};
