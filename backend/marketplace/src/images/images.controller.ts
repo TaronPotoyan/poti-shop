@@ -2,19 +2,19 @@ import type { Response } from 'express';
 import { StorageService } from '@taronpotoyan/shoes-market-shared';
 import { FileInterceptor, FilesInterceptor } from '@nestjs/platform-express';
 import {
-  Controller,
-  Delete,
-  FileTypeValidator,
   Get,
-  HttpCode,
-  MaxFileSizeValidator,
-  Param,
-  ParseFilePipe,
-  Post,
   Res,
+  Post,
+  Param,
+  Delete,
+  HttpCode,
+  Controller,
   UploadedFile,
+  ParseFilePipe,
   UploadedFiles,
   UseInterceptors,
+  FileTypeValidator,
+  MaxFileSizeValidator,
 } from '@nestjs/common';
 
 const FOLDER = 'images';
