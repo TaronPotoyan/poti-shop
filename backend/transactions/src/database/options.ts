@@ -20,13 +20,38 @@ export const databaseOptions = (url: string): DataSourceOptions => ({
   migrationsTransactionMode: 'each',
 });
 
-/**
- * Creates the service's schema if it is missing. TypeORM does not create it,
- * and migrations need it before they can create their own table, so run this
- * before the real DataSource connects (fresh DBs, CI, existing volumes).
- */
+const UNDEFINED_DATABASE = '3D000';
+const DUPLICATE_DATABASE = '42P04';
+
+const connect = (url: string) =>
+  new DataSource({ type: 'postgres', url }).initialize();
+
+
+const ensureDatabase = async (url: string): Promise<DataSource> => {
+  try {
+    return await connect(url);
+  } catch (error) {
+    if ((error as { code?: string }).code !== UNDEFINED_DATABASE) throw error;
+  }
+  const target = new URL(url);
+  const name = decodeURIComponent(target.pathname.slice(1));
+  const admin = new URL(url);
+  admin.pathname = '/postgres';
+  const ds = await connect(admin.toString());
+  try {
+    await ds.query(`CREATE DATABASE "${name.replaceAll('"', '""')}"`);
+  } catch (error) {
+    // Another service created it at the same moment.
+    if ((error as { code?: string }).code !== DUPLICATE_DATABASE) throw error;
+  } finally {
+    await ds.destroy();
+  }
+  return connect(url);
+};
+
+
 export const ensureSchema = async (url: string): Promise<void> => {
-  const ds = await new DataSource({ type: 'postgres', url }).initialize();
+  const ds = await ensureDatabase(url);
   try {
     await ds.query(`CREATE SCHEMA IF NOT EXISTS "${DB_SCHEMA}"`);
   } finally {
