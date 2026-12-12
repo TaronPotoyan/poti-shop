@@ -79,12 +79,34 @@ jobs:
       - name: Write secrets.env
         env:
           K8S_SECRETS_ENV: ${{ secrets.K8S_SECRETS_ENV }}
+          POSTGRES_USER: ${{ secrets.POSTGRES_USER }}
+          POSTGRES_PASSWORD: ${{ secrets.POSTGRES_PASSWORD }}
+          RABBITMQ_USER: ${{ secrets.RABBITMQ_USER }}
+          RABBITMQ_PASSWORD: ${{ secrets.RABBITMQ_PASSWORD }}
+          S3_ACCESS_KEY: ${{ secrets.S3_ACCESS_KEY }}
+          S3_SECRET_KEY: ${{ secrets.S3_SECRET_KEY }}
         run: |
-          if [ -z "$K8S_SECRETS_ENV" ]; then
-            echo "Set the K8S_SECRETS_ENV secret (contents of k8s/overlays/production/secrets.env)" >&2
+          OUT=k8s/overlays/production/secrets.env
+          if [ -n "$K8S_SECRETS_ENV" ]; then
+            printf '%s\n' "$K8S_SECRETS_ENV" > "$OUT"
+            exit 0
+          fi
+          # Otherwise build it from one secret per key
+          missing=""
+          for k in POSTGRES_USER POSTGRES_PASSWORD RABBITMQ_USER RABBITMQ_PASSWORD S3_ACCESS_KEY S3_SECRET_KEY; do
+            [ -n "${!k}" ] || missing="$missing $k"
+          done
+          if [ -n "$missing" ]; then
+            echo "Set the K8S_SECRETS_ENV secret, or these secrets:$missing" >&2
             exit 1
           fi
-          printf '%s\n' "$K8S_SECRETS_ENV" > k8s/overlays/production/secrets.env
+          if [ "${#S3_SECRET_KEY}" -lt 8 ]; then
+            echo "S3_SECRET_KEY must be at least 8 characters" >&2
+            exit 1
+          fi
+          for k in POSTGRES_USER POSTGRES_PASSWORD RABBITMQ_USER RABBITMQ_PASSWORD S3_ACCESS_KEY S3_SECRET_KEY; do
+            printf '%s=%s\n' "$k" "${!k}"
+          done > "$OUT"
 
       - name: Upload manifests
         run: |
