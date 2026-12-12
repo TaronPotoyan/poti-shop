@@ -10,13 +10,13 @@ import {
   OnModuleInit,
 } from '@nestjs/common';
 import {
+  S3Client,
+  GetObjectCommand,
+  PutObjectCommand,
+  HeadBucketCommand,
   CreateBucketCommand,
   DeleteObjectCommand,
-  GetObjectCommand,
-  HeadBucketCommand,
   PutBucketPolicyCommand,
-  PutObjectCommand,
-  S3Client,
 } from '@aws-sdk/client-s3';
 
 export interface StoredFile {

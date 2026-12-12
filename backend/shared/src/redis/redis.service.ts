@@ -6,6 +6,10 @@ import { Inject, Injectable } from '@nestjs/common';
 export class RedisService {
   constructor(@Inject(REDIS_CLIENT) readonly client: Redis) {}
 
+  async getClient() {
+    return this.client
+  }
+  
   async getJson<T>(key: string): Promise<T | null> {
     const raw = await this.client.get(key);
     return raw === null ? null : (JSON.parse(raw) as T);
