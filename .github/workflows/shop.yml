@@ -86,11 +86,11 @@ jobs:
           cache-from: type=gha,scope=shop
           cache-to: type=gha,mode=max,scope=shop
 
-  # Plain Docker deploy (gateway + maintenance page). Turn off with SHOP_DOCKER_DEPLOY=false.
+  # Plain Docker deploy (gateway + maintenance page). Off by default; turn on with SHOP_DOCKER_DEPLOY=true.
   deploy:
     name: Deploy to server (Docker)
     needs: docker
-    if: github.ref == 'refs/heads/main' && vars.SHOP_DOCKER_DEPLOY != 'false'
+    if: github.ref == 'refs/heads/main' && vars.SHOP_DOCKER_DEPLOY == 'true'
     runs-on: ubuntu-latest
     environment:
       name: production
@@ -140,7 +140,7 @@ jobs:
   deploy-k8s:
     name: Deploy to Kubernetes
     needs: docker
-    if: github.ref == 'refs/heads/main' && vars.K8S_DEPLOY_ENABLED == 'true'
+    if: github.ref == 'refs/heads/main' && vars.K8S_DEPLOY_ENABLED != 'false'
     runs-on: ubuntu-latest
     environment: production
     concurrency:

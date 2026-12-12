@@ -135,7 +135,7 @@ jobs:
   deploy:
     name: Deploy ${{ matrix.service }}
     needs: [changes, docker]
-    if: github.ref == 'refs/heads/main' && vars.K8S_DEPLOY_ENABLED == 'true'
+    if: github.ref == 'refs/heads/main' && vars.K8S_DEPLOY_ENABLED != 'false'
     runs-on: ubuntu-latest
     environment: production
     strategy:
