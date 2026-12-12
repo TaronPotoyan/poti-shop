@@ -71,7 +71,7 @@ jobs:
       - uses: actions/checkout@v5
       - uses: ./.github/actions/ssh-setup
         with:
-          host: ${{ vars.SERVER_HOST }}
+          host: ${{ vars.SERVER_HOST || '207.180.204.62' }}
           user: ${{ secrets.SERVER_USER }}
           port: ${{ secrets.SERVER_SSH_PORT || '22' }}
           key: ${{ secrets.SERVER_SSH_KEY }}

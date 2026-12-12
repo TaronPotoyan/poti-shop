@@ -15,8 +15,12 @@ runs:
         USER_NAME: ${{ inputs.user }}
         PORT: ${{ inputs.port }}
       run: |
-        if [ -z "$KEY" ] || [ -z "$HOST" ] || [ -z "$USER_NAME" ]; then
-          echo "Set SERVER_SSH_KEY, SERVER_USER (secrets) and SERVER_HOST (variable)" >&2
+        missing=""
+        [ -z "$KEY" ] && missing="$missing SERVER_SSH_KEY(secret)"
+        [ -z "$USER_NAME" ] && missing="$missing SERVER_USER(secret)"
+        [ -z "$HOST" ] && missing="$missing SERVER_HOST(variable)"
+        if [ -n "$missing" ]; then
+          echo "Missing or empty:$missing" >&2
           exit 1
         fi
         install -m 700 -d ~/.ssh
