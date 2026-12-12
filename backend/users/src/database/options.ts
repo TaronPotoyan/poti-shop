@@ -1,13 +1,7 @@
 import { join } from 'node:path';
 import { DataSource, type DataSourceOptions } from 'typeorm';
 
-/**
- * Shared TypeORM settings for the app (AppModule) and the CLI (data-source.ts).
- * Paths are resolved from the compiled dist/ folder.
- *
- * Every service shares one Postgres database; each keeps its tables (and its
- * migrations table) in its own schema.
- */
+
 export const DB_SCHEMA = 'users';
 
 export const databaseOptions = (url: string): DataSourceOptions => ({
@@ -21,7 +15,6 @@ export const databaseOptions = (url: string): DataSourceOptions => ({
 });
 
 const UNDEFINED_DATABASE = '3D000';
-// Two services creating it at the same moment get one of these.
 const ALREADY_CREATED = ['42P04', '23505'];
 
 const connect = (url: string) =>
@@ -41,7 +34,8 @@ const ensureDatabase = async (url: string): Promise<DataSource> => {
   try {
     await ds.query(`CREATE DATABASE "${name.replaceAll('"', '""')}"`);
   } catch (error) {
-    if ((error as { code?: string }).code !== DUPLICATE_DATABASE) throw error;
+    if (!ALREADY_CREATED.includes((error as { code?: string }).code ?? ''))
+      throw error;
   } finally {
     await ds.destroy();
   }
