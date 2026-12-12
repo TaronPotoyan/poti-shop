@@ -21,7 +21,8 @@ export const databaseOptions = (url: string): DataSourceOptions => ({
 });
 
 const UNDEFINED_DATABASE = '3D000';
-const DUPLICATE_DATABASE = '42P04';
+// Two services creating it at the same moment get one of these.
+const ALREADY_CREATED = ['42P04', '23505'];
 
 const connect = (url: string) =>
   new DataSource({ type: 'postgres', url }).initialize();
@@ -44,8 +45,8 @@ const ensureDatabase = async (url: string): Promise<DataSource> => {
   try {
     await ds.query(`CREATE DATABASE "${name.replaceAll('"', '""')}"`);
   } catch (error) {
-    // Another service created it at the same moment.
-    if ((error as { code?: string }).code !== DUPLICATE_DATABASE) throw error;
+    if (!ALREADY_CREATED.includes((error as { code?: string }).code ?? ''))
+      throw error;
   } finally {
     await ds.destroy();
   }

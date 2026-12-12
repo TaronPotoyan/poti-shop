@@ -21,11 +21,11 @@ export const databaseOptions = (url: string): DataSourceOptions => ({
 });
 
 const UNDEFINED_DATABASE = '3D000';
-const DUPLICATE_DATABASE = '42P04';
+// Two services creating it at the same moment get one of these.
+const ALREADY_CREATED = ['42P04', '23505'];
 
 const connect = (url: string) =>
   new DataSource({ type: 'postgres', url }).initialize();
-
 
 const ensureDatabase = async (url: string): Promise<DataSource> => {
   try {
@@ -47,7 +47,6 @@ const ensureDatabase = async (url: string): Promise<DataSource> => {
   }
   return connect(url);
 };
-
 
 export const ensureSchema = async (url: string): Promise<void> => {
   const ds = await ensureDatabase(url);
