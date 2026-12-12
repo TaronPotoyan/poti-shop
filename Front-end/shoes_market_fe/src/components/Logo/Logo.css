@@ -1,0 +1,12 @@
+@reference '../../index.css';
+
+.brandLogo {
+  @apply block shrink-0 object-contain select-none;
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.06));
+  transition: filter 0.3s ease;
+}
+
+.dark .brandLogo {
+  filter: drop-shadow(0 0 0.5px rgb(255 255 255 / 0.95)) drop-shadow(0 0 1px rgb(255 255 255 / 0.6))
+    drop-shadow(0 0 6px rgb(255 105 180 / 0.4));
+}

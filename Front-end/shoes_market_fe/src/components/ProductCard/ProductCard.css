@@ -1,0 +1,48 @@
+@reference '../../index.css';
+
+.productCardImage {
+  @apply absolute inset-0 size-full object-cover transition-all duration-500 ease-out;
+}
+
+.productCard:hover .productCardImage--primary {
+  transform: scale(1.04);
+}
+
+.productCard--hasSecondary:hover .productCardImage--primary {
+  opacity: 0;
+}
+
+.productCardImage--secondary {
+  opacity: 0;
+}
+
+.productCard:hover .productCardImage--secondary {
+  opacity: 1;
+}
+
+.productCardQuickActions {
+  @apply pointer-events-none translate-y-2 opacity-0 transition-all duration-300;
+}
+
+.productCard:hover .productCardQuickActions,
+.productCard:focus-within .productCardQuickActions {
+  @apply pointer-events-auto translate-y-0 opacity-100;
+}
+
+@media (hover: none) {
+  .productCardQuickActions {
+    @apply pointer-events-auto translate-y-0 opacity-100;
+  }
+}
+
+.productCardFrame {
+  @apply rounded-md border border-neutral-200 transition-colors duration-300;
+}
+
+.dark .productCardFrame {
+  @apply border-white/80;
+}
+
+.productCard:hover .productCardFrame {
+  @apply border-brand/60;
+}

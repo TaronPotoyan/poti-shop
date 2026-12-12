@@ -1,0 +1,160 @@
+name: shoes-market
+
+x-app: &app
+  restart: unless-stopped
+  profiles: [apps]
+  environment: &app-env
+    NODE_ENV: production
+    REDIS_URL: redis://redis:6379
+    RABBITMQ_URL: amqp://${RABBITMQ_USER:-guest}:${RABBITMQ_PASSWORD:-guest}@rabbitmq:5672
+    DB_SYNCHRONIZE: ${DB_SYNCHRONIZE:-true}
+  depends_on: &app-deps
+    postgres: { condition: service_healthy }
+    mongodb: { condition: service_healthy }
+    redis: { condition: service_healthy }
+    rabbitmq: { condition: service_healthy }
+
+x-build-secrets: &build-secrets
+  secrets: [npm_token]
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+    ports: ["5432:5432"]
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  mongodb:
+    image: mongo:8
+    restart: unless-stopped
+    ports: ["27017:27017"]
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:8-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    ports: ["6379:6379"]
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  rabbitmq:
+    image: rabbitmq:4-management-alpine
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-guest}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:-guest}
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 10s
+      retries: 20
+
+  s3:
+    image: rustfs/rustfs:latest
+    restart: unless-stopped
+    environment:
+      RUSTFS_ACCESS_KEY: ${S3_ACCESS_KEY:-minioadmin}
+      RUSTFS_SECRET_KEY: ${S3_SECRET_KEY:-minioadmin}
+      RUSTFS_CONSOLE_ENABLE: "true"
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - s3-data:/data
+
+  users:
+    <<: *app
+    image: ${REGISTRY:-ghcr.io/taronpotoyan}/shoes-market-users:${TAG:-latest}
+    build: { context: ./users, <<: *build-secrets }
+    ports: ["3001:3001"]
+    environment:
+      <<: *app-env
+      PORT: 3001
+      DATABASE_URL: postgres://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@postgres:5432/users
+
+  marketplace:
+    <<: *app
+    image: ${REGISTRY:-ghcr.io/taronpotoyan}/shoes-market-marketplace:${TAG:-latest}
+    build: { context: ./marketplace, <<: *build-secrets }
+    ports: ["3002:3002"]
+    environment:
+      <<: *app-env
+      PORT: 3002
+      MONGODB_URI: mongodb://mongodb:27017/marketplace
+      S3_ENDPOINT: http://s3:9000
+      S3_PUBLIC_URL: ${S3_PUBLIC_URL:-http://localhost:9000}
+      S3_REGION: us-east-1
+      S3_BUCKET: ${S3_BUCKET:-shoes-market-images}
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:-minioadmin}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:-minioadmin}
+    depends_on:
+      <<: *app-deps
+      s3: { condition: service_started }
+
+  orders:
+    <<: *app
+    image: ${REGISTRY:-ghcr.io/taronpotoyan}/shoes-market-orders:${TAG:-latest}
+    build: { context: ./orders, <<: *build-secrets }
+    ports: ["3003:3003"]
+    environment:
+      <<: *app-env
+      PORT: 3003
+      DATABASE_URL: postgres://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@postgres:5432/orders
+
+  transactions:
+    <<: *app
+    image: ${REGISTRY:-ghcr.io/taronpotoyan}/shoes-market-transactions:${TAG:-latest}
+    build: { context: ./transactions, <<: *build-secrets }
+    ports: ["3004:3004"]
+    environment:
+      <<: *app-env
+      PORT: 3004
+      DATABASE_URL: postgres://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@postgres:5432/transactions
+
+  notifications:
+    <<: *app
+    image: ${REGISTRY:-ghcr.io/taronpotoyan}/shoes-market-notifications:${TAG:-latest}
+    build: { context: ./notifications, <<: *build-secrets }
+    ports: ["3005:3005"]
+    environment:
+      <<: *app-env
+      PORT: 3005
+      MONGODB_URI: mongodb://mongodb:27017/notifications
+
+secrets:
+  npm_token:
+    environment: NODE_AUTH_TOKEN
+
+volumes:
+  postgres-data:
+  mongo-data:
+  redis-data:
+  rabbitmq-data:
+  s3-data:

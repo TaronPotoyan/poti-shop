@@ -1,0 +1,37 @@
+{
+  "name": "shoes-market-backend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local development workspace for the Shoes Market microservices",
+  "workspaces": [
+    "shared",
+    "users",
+    "marketplace",
+    "orders",
+    "transactions",
+    "notifications"
+  ],
+  "scripts": {
+    "postinstall": "npm run build:shared",
+    "build:shared": "npm run build -w @taronpotoyan/shoes-market-shared",
+    "build": "npm run build --workspaces",
+    "lint": "npm run lint --workspaces",
+    "test": "npm run test --workspaces",
+    "format": "npm run format --workspaces",
+    "dev": "concurrently -k -n shared,users,market,orders,tx,notify -c gray,blue,green,yellow,magenta,cyan \"npm run dev -w @taronpotoyan/shoes-market-shared\" \"npm run start:dev -w shoes-market-users\" \"npm run start:dev -w shoes-market-marketplace\" \"npm run start:dev -w shoes-market-orders\" \"npm run start:dev -w shoes-market-transactions\" \"npm run start:dev -w shoes-market-notifications\"",
+    "dev:users": "npm run start:dev -w shoes-market-users",
+    "dev:marketplace": "npm run start:dev -w shoes-market-marketplace",
+    "dev:orders": "npm run start:dev -w shoes-market-orders",
+    "dev:transactions": "npm run start:dev -w shoes-market-transactions",
+    "dev:notifications": "npm run start:dev -w shoes-market-notifications",
+    "infra:up": "docker compose up -d postgres mongodb redis rabbitmq s3",
+    "infra:down": "docker compose down",
+    "infra:logs": "docker compose logs -f postgres mongodb redis rabbitmq s3",
+    "apps:up": "docker compose --profile apps up -d --build",
+    "env:init": "bash scripts/init-env.sh",
+    "clone": "bash scripts/clone-all.sh"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}

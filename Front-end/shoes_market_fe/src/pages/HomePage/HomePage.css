@@ -1,0 +1,32 @@
+@reference '../../index.css';
+
+.homeTile img {
+  @apply transition-transform duration-700 ease-out;
+}
+
+.homeTile:hover img {
+  transform: scale(1.06);
+}
+
+.homeMarquee {
+  animation: homeMarquee 30s linear infinite;
+}
+
+.homeMarqueeTrack:hover .homeMarquee {
+  animation-play-state: paused;
+}
+
+@keyframes homeMarquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .homeMarquee {
+    animation: none;
+  }
+}

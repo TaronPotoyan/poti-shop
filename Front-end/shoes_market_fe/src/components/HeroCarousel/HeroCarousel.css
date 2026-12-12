@@ -1,0 +1,43 @@
+@reference '../../index.css';
+
+.heroCarouselTrack {
+  @apply no-scrollbar flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain;
+}
+
+.heroCarouselSlide {
+  @apply relative isolate w-full shrink-0 snap-start snap-always overflow-hidden bg-neutral-900;
+}
+
+.heroCarouselImage {
+  @apply absolute inset-0 -z-10 size-full object-cover;
+  transition: transform 6s ease-out;
+}
+
+.heroCarouselSlide--active .heroCarouselImage {
+  transform: scale(1.06);
+}
+
+.heroCarouselShade {
+  @apply absolute inset-0 -z-10;
+  background: linear-gradient(0deg, rgb(0 0 0 / 0.82) 0%, rgb(0 0 0 / 0.35) 50%, rgb(0 0 0 / 0.08) 100%);
+}
+
+@media (min-width: 640px) {
+  .heroCarouselShade {
+    background: linear-gradient(90deg, rgb(0 0 0 / 0.75) 0%, rgb(0 0 0 / 0.35) 55%, rgb(0 0 0 / 0) 100%);
+  }
+}
+
+.heroCarouselDot {
+  @apply h-1.5 w-1.5 rounded-full bg-white/45 transition-all duration-300;
+}
+
+.heroCarouselDot--active {
+  @apply w-6 bg-brand;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroCarouselImage {
+    transition: none;
+  }
+}

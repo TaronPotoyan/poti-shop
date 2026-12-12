@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="hy">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/png" href="/maintenance/potiLogo.png" />
+    <title>POTI Shop Armenia</title>
+    <style>
+      :root {
+        --brand: rgb(255 105 180);
+        --brandSoft: rgb(255 105 180 / 0.14);
+        --surface: #000;
+        --card: #121214;
+        --line: #2a2a2e;
+        --content: #f5f5f5;
+        --muted: #a0a0a5;
+        --skin: #f3c3a2;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+
+      html,
+      body {
+        min-height: 100%;
+      }
+
+      body {
+        display: flex;
+        min-height: 100dvh;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 24px;
+        padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+        background: radial-gradient(circle at 50% 30%, rgb(255 105 180 / 0.18), transparent 60%), var(--surface);
+        color: var(--content);
+        font-family: 'Noto Sans Armenian', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        text-align: center;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .logo {
+        width: min(220px, 60vw);
+        height: auto;
+        filter: drop-shadow(0 0 1px rgb(255 255 255 / 0.95)) drop-shadow(0 0 1.5px rgb(255 255 255 / 0.5))
+          drop-shadow(0 0 14px rgb(255 105 180 / 0.5));
+      }
+
+      .scene {
+        width: min(420px, 100%);
+        height: auto;
+        overflow: visible;
+      }
+
+      .title {
+        max-width: 520px;
+        font-size: clamp(22px, 6vw, 34px);
+        font-weight: 900;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+      }
+
+      .text {
+        max-width: 440px;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.5;
+      }
+
+      .status {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .statusDot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--brand);
+        animation: pulse 1.4s ease-in-out infinite;
+      }
+
+      .progress {
+        width: min(240px, 70vw);
+        height: 3px;
+        overflow: hidden;
+        border-radius: 3px;
+        background: var(--line);
+      }
+
+      .progressBar {
+        width: 40%;
+        height: 100%;
+        border-radius: 3px;
+        background: var(--brand);
+        animation: progress 1.8s ease-in-out infinite;
+      }
+
+      .actions {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .retryButton {
+        height: 48px;
+        padding: 0 32px;
+        border: 0;
+        background: var(--brand);
+        color: #fff;
+        font: inherit;
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        cursor: pointer;
+      }
+
+      .retryButton:active {
+        transform: scale(0.98);
+      }
+
+      .languages {
+        display: flex;
+        gap: 4px;
+        padding: 4px;
+        border-radius: 999px;
+        background: var(--card);
+      }
+
+      .languageButton {
+        height: 36px;
+        padding: 0 14px;
+        border: 0;
+        border-radius: 999px;
+        background: transparent;
+        color: var(--muted);
+        font: inherit;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .languageButton[aria-pressed='true'] {
+        background: var(--brand);
+        color: #fff;
+      }
+
+      .typingHand {
+        animation: typing 0.32s ease-in-out infinite alternate;
+      }
+
+      .typingHand--right {
+        animation-delay: 0.16s;
+      }
+
+      .developerHead {
+        transform-origin: 200px 150px;
+        animation: nod 2.6s ease-in-out infinite;
+      }
+
+      .codeLine {
+        transform-box: fill-box;
+        transform-origin: left center;
+        animation: typeLine 4.8s steps(14, end) infinite;
+      }
+
+      .codeLine:nth-of-type(2) {
+        animation-delay: 0.6s;
+      }
+
+      .codeLine:nth-of-type(3) {
+        animation-delay: 1.2s;
+      }
+
+      .codeLine:nth-of-type(4) {
+        animation-delay: 1.8s;
+      }
+
+      .codeLine:nth-of-type(5) {
+        animation-delay: 2.4s;
+      }
+
+      .codeCursor {
+        animation: blink 0.9s steps(1, end) infinite;
+      }
+
+      .steam {
+        animation: steam 2.4s ease-in-out infinite;
+      }
+
+      .steam--second {
+        animation-delay: 0.8s;
+      }
+
+      .steam--third {
+        animation-delay: 1.6s;
+      }
+
+      .floatingSymbol {
+        animation: float 4s ease-in-out infinite;
+      }
+
+      .floatingSymbol--second {
+        animation-delay: 1.3s;
+      }
+
+      .floatingSymbol--third {
+        animation-delay: 2.6s;
+      }
+
+      .laptopGlow {
+        animation: glow 2s ease-in-out infinite alternate;
+      }
+
+      .gear {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: spin 6s linear infinite;
+      }
+
+      .gear--reverse {
+        animation-direction: reverse;
+        animation-duration: 4s;
+      }
+
+      @keyframes typing {
+        from {
+          transform: translateY(0);
+        }
+        to {
+          transform: translateY(-4px);
+        }
+      }
+
+      @keyframes nod {
+        0%,
+        100% {
+          transform: rotate(0deg);
+        }
+        50% {
+          transform: rotate(-3deg) translateY(1px);
+        }
+      }
+
+      @keyframes typeLine {
+        0% {
+          transform: scaleX(0);
+        }
+        40%,
+        85% {
+          transform: scaleX(1);
+        }
+        100% {
+          transform: scaleX(0);
+        }
+      }
+
+      @keyframes blink {
+        50% {
+          opacity: 0;
+        }
+      }
+
+      @keyframes steam {
+        0% {
+          opacity: 0;
+          transform: translateY(6px);
+        }
+        40% {
+          opacity: 0.8;
+        }
+        100% {
+          opacity: 0;
+          transform: translateY(-18px);
+        }
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          opacity: 0.35;
+          transform: translateY(0);
+        }
+        50% {
+          opacity: 1;
+          transform: translateY(-10px);
+        }
+      }
+
+      @keyframes glow {
+        from {
+          opacity: 0.55;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes pulse {
+        50% {
+          opacity: 0.3;
+        }
+      }
+
+      @keyframes progress {
+        from {
+          transform: translateX(-100%);
+        }
+        to {
+          transform: translateX(250%);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <img class="logo" src="/maintenance/potiLogo.png" alt="POTI Shop Armenia" />
+
+    <svg class="scene" viewBox="0 0 400 300" role="img" aria-labelledby="sceneTitle">
+      <title id="sceneTitle">Developer at work</title>
+
+      <circle cx="200" cy="170" r="120" fill="rgb(255 105 180 / 0.08)" />
+
+      <g class="floatingSymbol">
+        <text x="60" y="90" fill="rgb(255 105 180)" font-family="monospace" font-size="20" font-weight="700">&lt;/&gt;</text>
+      </g>
+      <g class="floatingSymbol floatingSymbol--second">
+        <text x="318" y="70" fill="#f5f5f5" font-family="monospace" font-size="18" font-weight="700">{ }</text>
+      </g>
+      <g class="floatingSymbol floatingSymbol--third">
+        <text x="330" y="150" fill="rgb(255 105 180)" font-family="monospace" font-size="16" font-weight="700">&#x2713;</text>
+      </g>
+
+      <g transform="translate(36 120)">
+        <path class="gear" d="M14 0l3 5 6-1 1 6 5 3-3 5 3 5-5 3-1 6-6-1-3 5-3-5-6 1-1-6-5-3 3-5-3-5 5-3 1-6 6 1z" fill="none" stroke="rgb(255 105 180)" stroke-width="2.4" stroke-linejoin="round" transform="translate(-1 -2)" />
+      </g>
+      <g transform="translate(70 150)">
+        <path class="gear gear--reverse" d="M9 0l2 3 4-1 .5 4 3.5 2-2 3 2 3-3.5 2-.5 4-4-1-2 3-2-3-4 1-.5-4L-1 15l2-3-2-3 3.5-2 .5-4 4 1z" fill="none" stroke="#f5f5f5" stroke-width="2" stroke-linejoin="round" />
+      </g>
+
+      <g>
+        <rect x="236" y="34" width="132" height="86" rx="8" fill="#121214" stroke="#2a2a2e" />
+        <circle cx="250" cy="47" r="3" fill="#ff5f57" />
+        <circle cx="260" cy="47" r="3" fill="#febc2e" />
+        <circle cx="270" cy="47" r="3" fill="#28c840" />
+        <g>
+          <rect class="codeLine" x="248" y="60" width="70" height="5" rx="2.5" fill="rgb(255 105 180)" />
+          <rect class="codeLine" x="258" y="72" width="88" height="5" rx="2.5" fill="#f5f5f5" opacity="0.85" />
+          <rect class="codeLine" x="258" y="84" width="60" height="5" rx="2.5" fill="#a0a0a5" />
+          <rect class="codeLine" x="268" y="96" width="74" height="5" rx="2.5" fill="rgb(255 105 180)" opacity="0.7" />
+          <rect class="codeLine" x="248" y="108" width="40" height="5" rx="2.5" fill="#f5f5f5" opacity="0.85" />
+        </g>
+        <rect class="codeCursor" x="292" y="107" width="3" height="8" fill="rgb(255 105 180)" />
+      </g>
+
+      <rect x="150" y="248" width="100" height="40" rx="6" fill="#1b1b1e" />
+      <rect x="40" y="244" width="320" height="10" rx="4" fill="#2a2a2e" />
+      <rect x="62" y="254" width="8" height="40" rx="2" fill="#2a2a2e" />
+      <rect x="330" y="254" width="8" height="40" rx="2" fill="#2a2a2e" />
+
+      <path d="M138 250c4-48 30-72 62-72s58 24 62 72z" fill="rgb(255 105 180)" />
+      <path d="M182 182l18 16 18-16" fill="none" stroke="#c94f8f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+
+      <g class="developerHead">
+        <rect x="190" y="158" width="20" height="22" rx="6" fill="#e2ae8c" />
+        <circle cx="200" cy="138" r="27" fill="var(--skin)" />
+        <path d="M172 136c0-20 13-31 29-31 17 0 28 11 28 28-8-9-20-13-34-11-9 1-16 6-23 14z" fill="#1a1a1a" />
+        <circle cx="190" cy="142" r="2.6" fill="#1a1a1a" />
+        <circle cx="210" cy="142" r="2.6" fill="#1a1a1a" />
+        <path d="M193 153c4 3 10 3 14 0" fill="none" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" />
+        <path d="M170 140a30 30 0 0 1 60 0" fill="none" stroke="rgb(255 105 180)" stroke-width="5" stroke-linecap="round" />
+        <rect x="164" y="134" width="11" height="18" rx="5" fill="rgb(255 105 180)" />
+        <rect x="225" y="134" width="11" height="18" rx="5" fill="rgb(255 105 180)" />
+      </g>
+
+      <g>
+        <rect class="laptopGlow" x="128" y="176" width="144" height="70" rx="6" fill="rgb(255 105 180 / 0.35)" filter="blur(8px)" />
+        <rect x="134" y="180" width="132" height="64" rx="6" fill="#18181b" stroke="#2f2f34" />
+        <circle class="laptopGlow" cx="200" cy="212" r="9" fill="rgb(255 105 180)" />
+        <path d="M195.5 212.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        <rect x="118" y="242" width="164" height="6" rx="3" fill="#3a3a3f" />
+      </g>
+
+      <g class="typingHand">
+        <ellipse cx="150" cy="241" rx="11" ry="6.5" fill="var(--skin)" />
+      </g>
+      <g class="typingHand typingHand--right">
+        <ellipse cx="250" cy="241" rx="11" ry="6.5" fill="var(--skin)" />
+      </g>
+
+      <g>
+        <path class="steam" d="M314 212c-4-6 4-9 0-15" fill="none" stroke="#a0a0a5" stroke-width="2.4" stroke-linecap="round" />
+        <path class="steam steam--second" d="M322 212c-4-6 4-9 0-15" fill="none" stroke="#a0a0a5" stroke-width="2.4" stroke-linecap="round" />
+        <path class="steam steam--third" d="M330 212c-4-6 4-9 0-15" fill="none" stroke="#a0a0a5" stroke-width="2.4" stroke-linecap="round" />
+        <rect x="306" y="216" width="30" height="28" rx="5" fill="rgb(255 105 180)" />
+        <path d="M336 223c9 0 9 14 0 14" fill="none" stroke="rgb(255 105 180)" stroke-width="4" stroke-linecap="round" />
+      </g>
+    </svg>
+
+    <h1 class="title" data-text="title"></h1>
+    <p class="text" data-text="message"></p>
+
+    <div class="progress" aria-hidden="true"><div class="progressBar"></div></div>
+
+    <div class="actions">
+      <p class="status" aria-live="polite"><span class="statusDot"></span><span data-text="checking"></span></p>
+      <button type="button" class="retryButton" data-text="retry"></button>
+      <div class="languages" role="group" aria-label="Language">
+        <button type="button" class="languageButton" data-language="hy">Հայերեն</button>
+        <button type="button" class="languageButton" data-language="ru">Русский</button>
+        <button type="button" class="languageButton" data-language="en">English</button>
+      </div>
+    </div>
+
+    <script>
+      const translations = {
+        hy: {
+          title: 'Կայքը ժամանակավորապես անհասանելի է',
+          message: 'Մեր ծրագրավորողն արդեն աշխատում է դրա վրա։ Շուտով կվերադառնանք՝ ավելի լավը։',
+          checking: 'Ստուգում ենք ավտոմատ…',
+          retry: 'Փորձել կրկին',
+          back: 'Կայքը կրկին հասանելի է։ Բեռնվում է…',
+        },
+        ru: {
+          title: 'Сайт временно недоступен',
+          message: 'Наш разработчик уже работает над этим. Скоро вернёмся — ещё лучше.',
+          checking: 'Проверяем автоматически…',
+          retry: 'Попробовать снова',
+          back: 'Сайт снова доступен. Загружаем…',
+        },
+        en: {
+          title: 'The site is temporarily unavailable',
+          message: 'Our developer is already working on it. We’ll be back soon — even better.',
+          checking: 'Checking automatically…',
+          retry: 'Try again',
+          back: 'The site is back. Loading…',
+        },
+      }
+
+      const languageStorageKey = 'potiShopLanguage'
+      const checkIntervalMs = 8000
+
+      const detectLanguage = () => {
+        try {
+          const savedLanguage = localStorage.getItem(languageStorageKey)
+          if (savedLanguage && translations[savedLanguage]) return savedLanguage
+        } catch (error) {
+          void error
+        }
+        return 'hy'
+      }
+
+      let currentLanguage = detectLanguage()
+
+      const renderTexts = () => {
+        const texts = translations[currentLanguage]
+        document.documentElement.lang = currentLanguage
+        document.querySelectorAll('[data-text]').forEach((element) => {
+          element.textContent = texts[element.dataset.text]
+        })
+        document.querySelectorAll('[data-language]').forEach((button) => {
+          button.setAttribute('aria-pressed', String(button.dataset.language === currentLanguage))
+        })
+      }
+
+      document.querySelectorAll('[data-language]').forEach((button) => {
+        button.addEventListener('click', () => {
+          currentLanguage = button.dataset.language
+          try {
+            localStorage.setItem(languageStorageKey, currentLanguage)
+          } catch (error) {
+            void error
+          }
+          renderTexts()
+        })
+      })
+
+      const checkSiteStatus = async () => {
+        try {
+          const response = await fetch('/gateway-status', { cache: 'no-store' })
+          if (response.ok) {
+            document.querySelector('[data-text="checking"]').textContent = translations[currentLanguage].back
+            window.location.reload()
+          }
+        } catch (error) {
+          void error
+        }
+      }
+
+      document.querySelector('.retryButton').addEventListener('click', () => {
+        void checkSiteStatus()
+      })
+
+      renderTexts()
+      setInterval(() => void checkSiteStatus(), checkIntervalMs)
+    </script>
+  </body>
+</html>

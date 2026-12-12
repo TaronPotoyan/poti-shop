@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: poti-config
+data:
+  NODE_ENV: production
+  REDIS_URL: redis://redis:6379
+  RMQ_PREFETCH: "10"
+  DB_SYNCHRONIZE: "true"
+  S3_ENDPOINT: http://s3:9000
+  S3_REGION: us-east-1
+  S3_BUCKET: shoes-market-images
+  S3_PUBLIC_URL: http://poti.local
