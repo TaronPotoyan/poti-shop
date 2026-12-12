@@ -1,5 +1,5 @@
 import { join } from 'node:path';
-import type { DataSourceOptions } from 'typeorm';
+import { DataSource, type DataSourceOptions } from 'typeorm';
 
 /**
  * Shared TypeORM settings for the app (AppModule) and the CLI (data-source.ts).
@@ -19,3 +19,17 @@ export const databaseOptions = (url: string): DataSourceOptions => ({
   migrationsTableName: 'migrations',
   migrationsTransactionMode: 'each',
 });
+
+/**
+ * Creates the service's schema if it is missing. TypeORM does not create it,
+ * and migrations need it before they can create their own table, so run this
+ * before the real DataSource connects (fresh DBs, CI, existing volumes).
+ */
+export const ensureSchema = async (url: string): Promise<void> => {
+  const ds = await new DataSource({ type: 'postgres', url }).initialize();
+  try {
+    await ds.query(`CREATE SCHEMA IF NOT EXISTS "${DB_SCHEMA}"`);
+  } finally {
+    await ds.destroy();
+  }
+};
