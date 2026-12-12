@@ -19,4 +19,5 @@ resources:
   - apps/notifications.yaml
   - apps/shop.yaml
   - apps/admin.yaml
+  - apps/gateway.yaml
   - ingress.yaml

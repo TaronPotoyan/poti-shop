@@ -3,7 +3,7 @@ import { MongooseModule } from '@nestjs/mongoose';
 import { HealthModule } from './health/health.module';
 import { ImagesModule } from './images/images.module';
 import { ConfigModule, ConfigService } from '@nestjs/config';
-import { RedisModule } from '@taronpotoyan/shoes-market-shared';
+import { RedisModule, RmqPingModule } from '@taronpotoyan/shoes-market-shared';
 
 @Module({
   imports: [
@@ -16,6 +16,7 @@ import { RedisModule } from '@taronpotoyan/shoes-market-shared';
     }),
     RedisModule,
     HealthModule,
+    RmqPingModule.forService('marketplace-service'),
     ImagesModule,
   ],
 })

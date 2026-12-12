@@ -2,7 +2,7 @@ import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { HealthModule } from './health/health.module';
 import { ConfigModule, ConfigService } from '@nestjs/config';
-import { RedisModule } from '@taronpotoyan/shoes-market-shared';
+import { RedisModule, RmqPingModule } from '@taronpotoyan/shoes-market-shared';
 import { databaseOptions } from './database/options';
 
 @Module({
@@ -14,12 +14,12 @@ import { databaseOptions } from './database/options';
         ...databaseOptions(config.getOrThrow<string>('DATABASE_URL')),
         autoLoadEntities: true,
         synchronize: config.get('DB_SYNCHRONIZE') === 'true',
-        // Apply pending migrations on startup, so every deploy migrates the DB.
         migrationsRun: config.get('DB_MIGRATIONS_RUN', 'true') === 'true',
       }),
     }),
     RedisModule,
     HealthModule,
+    RmqPingModule.forService('orders-service'),
   ],
 })
 export class AppModule {}

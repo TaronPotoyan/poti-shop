@@ -2,7 +2,7 @@ import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { HealthModule } from './health/health.module';
 import { ConfigModule, ConfigService } from '@nestjs/config';
-import { RedisModule } from '@taronpotoyan/shoes-market-shared';
+import { RedisModule, RmqPingModule } from '@taronpotoyan/shoes-market-shared';
 import { databaseOptions } from './database/options';
 
 @Module({
@@ -20,6 +20,7 @@ import { databaseOptions } from './database/options';
     }),
     RedisModule,
     HealthModule,
+    RmqPingModule.forService('users-service'),
   ],
 })
 export class AppModule {}

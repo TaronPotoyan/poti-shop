@@ -52,13 +52,14 @@ jobs:
             orders: 'backend/orders/**'
             transactions: 'backend/transactions/**'
             notifications: 'backend/notifications/**'
+            gateway: 'backend/gateway/**'
       - id: pick
         env:
           CHANGED: ${{ steps.filter.outputs.changes }}
           COMMON: ${{ steps.filter.outputs.common }}
         run: |
           if [ "$COMMON" = "true" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            services='["users","marketplace","orders","transactions","notifications"]'
+            services='["users","marketplace","orders","transactions","notifications","gateway"]'
           else
             services=$(jq -c 'map(select(. != "common"))' <<< "$CHANGED")
           fi
@@ -159,7 +160,7 @@ jobs:
         run: |
           case "${{ matrix.service }}" in
             users) port=3001 ;; marketplace) port=3002 ;; orders) port=3003 ;;
-            transactions) port=3004 ;; notifications) port=3005 ;;
+            transactions) port=3004 ;; notifications) port=3005 ;; gateway) port=8000 ;;
           esac
           echo "port=$port" >> "$GITHUB_OUTPUT"
           echo "name=${REGISTRY}/${GITHUB_REPOSITORY_OWNER,,}/shoes-market-${{ matrix.service }}" >> "$GITHUB_OUTPUT"

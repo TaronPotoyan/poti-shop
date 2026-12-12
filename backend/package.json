@@ -9,7 +9,8 @@
     "marketplace",
     "orders",
     "transactions",
-    "notifications"
+    "notifications",
+    "gateway"
   ],
   "scripts": {
     "postinstall": "npm run build:shared",
@@ -18,12 +19,13 @@
     "lint": "npm run lint --workspaces",
     "test": "npm run test --workspaces",
     "format": "npm run format --workspaces",
-    "dev": "concurrently -k -n shared,users,market,orders,tx,notify -c gray,blue,green,yellow,magenta,cyan \"npm run dev -w @taronpotoyan/shoes-market-shared\" \"npm run start:dev -w shoes-market-users\" \"npm run start:dev -w shoes-market-marketplace\" \"npm run start:dev -w shoes-market-orders\" \"npm run start:dev -w shoes-market-transactions\" \"npm run start:dev -w shoes-market-notifications\"",
+    "dev": "concurrently -k -n shared,users,market,orders,tx,notify,gateway -c gray,blue,green,yellow,magenta,cyan,white \"npm run dev -w @taronpotoyan/shoes-market-shared\" \"npm run start:dev -w shoes-market-users\" \"npm run start:dev -w shoes-market-marketplace\" \"npm run start:dev -w shoes-market-orders\" \"npm run start:dev -w shoes-market-transactions\" \"npm run start:dev -w shoes-market-notifications\" \"npm run start:dev -w shoes-market-gateway\"",
     "dev:users": "npm run start:dev -w shoes-market-users",
     "dev:marketplace": "npm run start:dev -w shoes-market-marketplace",
     "dev:orders": "npm run start:dev -w shoes-market-orders",
     "dev:transactions": "npm run start:dev -w shoes-market-transactions",
     "dev:notifications": "npm run start:dev -w shoes-market-notifications",
+    "dev:gateway": "npm run start:dev -w shoes-market-gateway",
     "infra:up": "docker compose up -d postgres mongodb redis rabbitmq s3",
     "infra:down": "docker compose down",
     "infra:logs": "docker compose logs -f postgres mongodb redis rabbitmq s3",
