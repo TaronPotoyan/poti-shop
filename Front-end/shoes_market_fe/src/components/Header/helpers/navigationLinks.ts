@@ -1,15 +1,16 @@
+import { routes } from '@/config/routes';
 
-import { routes } from '@/config/routes'
-
-type NavigationLabelKey = `nav.${'newIn' | 'trending' | 'women' | 'men' | 'sneakers' | 'running' | 'basketball' | 'boots' | 'brands' | 'sale'}`
+type NavigationLabelKey =
+  `nav.${'newIn' | 'trending' | 'women' | 'men' | 'sneakers' | 'running' | 'basketball' | 'boots' | 'brands' | 'sale'}`;
 
 export interface NavigationLink {
-  labelKey: NavigationLabelKey
-  to: string
-  isHighlighted?: boolean
+  labelKey: NavigationLabelKey;
+  to: string;
+  isHighlighted?: boolean;
 }
 
-const catalogLink = (params: Record<string, string>) => `${routes.catalog}?${new URLSearchParams(params).toString()}`
+const catalogLink = (params: Record<string, string>) =>
+  `${routes.catalog}?${new URLSearchParams(params).toString()}`;
 
 export const navigationLinks: NavigationLink[] = [
   { labelKey: 'nav.newIn', to: catalogLink({ isNew: 'true', sort: 'newest' }) },
@@ -21,5 +22,9 @@ export const navigationLinks: NavigationLink[] = [
   { labelKey: 'nav.basketball', to: catalogLink({ categories: 'basketball' }) },
   { labelKey: 'nav.boots', to: catalogLink({ categories: 'boots' }) },
   { labelKey: 'nav.brands', to: routes.catalog },
-  { labelKey: 'nav.sale', to: catalogLink({ isOnSale: 'true' }), isHighlighted: true },
-]
+  {
+    labelKey: 'nav.sale',
+    to: catalogLink({ isOnSale: 'true' }),
+    isHighlighted: true,
+  },
+];

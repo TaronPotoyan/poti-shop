@@ -1,5 +1,5 @@
 export interface CartItem {
-  productId: string
-  size: number
-  quantity: number
+  productId: string;
+  size: number;
+  quantity: number;
 }

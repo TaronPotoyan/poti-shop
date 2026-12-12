@@ -1,39 +1,49 @@
-import { cn } from '@/helpers/cn'
-import { useTranslation } from 'react-i18next'
-import { FilterSection } from './FilterSection'
-import { usePriceRange } from './hooks/usePriceRange'
-import { colorSwatches, toggleValue } from './helpers/filterLabels'
-import type { FilterOptions, ProductFilters } from '@/types/product'
+import { cn } from '@/helpers/cn';
+import { useTranslation } from 'react-i18next';
+import { FilterSection } from './FilterSection';
+import { usePriceRange } from './hooks/usePriceRange';
+import { colorSwatches, toggleValue } from './helpers/filterLabels';
+import type { FilterOptions, ProductFilters } from '@/types/product';
 
 interface FiltersProps {
-  options: FilterOptions
-  filters: ProductFilters
-  onChange: (changes: Partial<ProductFilters>) => void
+  options: FilterOptions;
+  filters: ProductFilters;
+  onChange: (changes: Partial<ProductFilters>) => void;
 }
 
-const checkboxClasses = 'size-4 accent-[rgb(255,105,180)]'
+const checkboxClasses = 'size-4 accent-[rgb(255,105,180)]';
 
 const chipClasses = (isActive: boolean) =>
   cn(
     'h-10 min-w-12 border px-2 text-sm transition-colors sm:h-9 sm:min-w-11',
-    isActive ? 'border-content bg-content text-surface' : 'border-line hover:border-content',
-  )
+    isActive
+      ? 'border-content bg-content text-surface'
+      : 'border-line hover:border-content',
+  );
 
 export const Filters = ({ options, filters, onChange }: FiltersProps) => {
-  const { t } = useTranslation()
-  const priceRange = usePriceRange(filters, options.priceRange, onChange)
+  const { t } = useTranslation();
+  const priceRange = usePriceRange(filters, options.priceRange, onChange);
 
   return (
     <div>
-      <FilterSection title={t('filters.gender')} activeCount={filters.genders?.length}>
+      <FilterSection
+        title={t('filters.gender')}
+        activeCount={filters.genders?.length}
+      >
         <div className="flex flex-col gap-3">
           {options.genders.map((gender) => (
-            <label key={gender} className="flex cursor-pointer items-center gap-3 text-sm">
+            <label
+              key={gender}
+              className="flex cursor-pointer items-center gap-3 text-sm"
+            >
               <input
                 type="checkbox"
                 className={checkboxClasses}
                 checked={filters.genders?.includes(gender) ?? false}
-                onChange={() => onChange({ genders: toggleValue(filters.genders, gender) })}
+                onChange={() =>
+                  onChange({ genders: toggleValue(filters.genders, gender) })
+                }
               />
               {t(`genders.${gender}`)}
             </label>
@@ -41,15 +51,25 @@ export const Filters = ({ options, filters, onChange }: FiltersProps) => {
         </div>
       </FilterSection>
 
-      <FilterSection title={t('filters.category')} activeCount={filters.categories?.length}>
+      <FilterSection
+        title={t('filters.category')}
+        activeCount={filters.categories?.length}
+      >
         <div className="flex flex-col gap-3">
           {options.categories.map((category) => (
-            <label key={category} className="flex cursor-pointer items-center gap-3 text-sm">
+            <label
+              key={category}
+              className="flex cursor-pointer items-center gap-3 text-sm"
+            >
               <input
                 type="checkbox"
                 className={checkboxClasses}
                 checked={filters.categories?.includes(category) ?? false}
-                onChange={() => onChange({ categories: toggleValue(filters.categories, category) })}
+                onChange={() =>
+                  onChange({
+                    categories: toggleValue(filters.categories, category),
+                  })
+                }
               />
               {t(`categories.${category}`)}
             </label>
@@ -57,15 +77,23 @@ export const Filters = ({ options, filters, onChange }: FiltersProps) => {
         </div>
       </FilterSection>
 
-      <FilterSection title={t('filters.brand')} activeCount={filters.brands?.length}>
+      <FilterSection
+        title={t('filters.brand')}
+        activeCount={filters.brands?.length}
+      >
         <div className="flex max-h-60 flex-col gap-3 overflow-y-auto">
           {options.brands.map((brand) => (
-            <label key={brand} className="flex cursor-pointer items-center gap-3 text-sm">
+            <label
+              key={brand}
+              className="flex cursor-pointer items-center gap-3 text-sm"
+            >
               <input
                 type="checkbox"
                 className={checkboxClasses}
                 checked={filters.brands?.includes(brand) ?? false}
-                onChange={() => onChange({ brands: toggleValue(filters.brands, brand) })}
+                onChange={() =>
+                  onChange({ brands: toggleValue(filters.brands, brand) })
+                }
               />
               {brand}
             </label>
@@ -73,14 +101,19 @@ export const Filters = ({ options, filters, onChange }: FiltersProps) => {
         </div>
       </FilterSection>
 
-      <FilterSection title={t('filters.size')} activeCount={filters.sizes?.length}>
+      <FilterSection
+        title={t('filters.size')}
+        activeCount={filters.sizes?.length}
+      >
         <div className="flex flex-wrap gap-2">
           {options.sizes.map((size) => (
             <button
               type="button"
               key={size}
               aria-pressed={filters.sizes?.includes(size) ?? false}
-              onClick={() => onChange({ sizes: toggleValue(filters.sizes, size) })}
+              onClick={() =>
+                onChange({ sizes: toggleValue(filters.sizes, size) })
+              }
               className={chipClasses(filters.sizes?.includes(size) ?? false)}
             >
               {size}
@@ -89,10 +122,13 @@ export const Filters = ({ options, filters, onChange }: FiltersProps) => {
         </div>
       </FilterSection>
 
-      <FilterSection title={t('filters.colour')} activeCount={filters.colors?.length}>
+      <FilterSection
+        title={t('filters.colour')}
+        activeCount={filters.colors?.length}
+      >
         <div className="flex flex-wrap gap-3">
           {options.colors.map((color) => {
-            const isActive = filters.colors?.includes(color) ?? false
+            const isActive = filters.colors?.includes(color) ?? false;
             return (
               <button
                 type="button"
@@ -100,20 +136,30 @@ export const Filters = ({ options, filters, onChange }: FiltersProps) => {
                 title={t(`colors.${color}` as 'colors.black')}
                 aria-label={t(`colors.${color}` as 'colors.black')}
                 aria-pressed={isActive}
-                onClick={() => onChange({ colors: toggleValue(filters.colors, color) })}
+                onClick={() =>
+                  onChange({ colors: toggleValue(filters.colors, color) })
+                }
                 className={cn(
                   'size-8 rounded-full border border-line ring-offset-2 ring-offset-surface transition-shadow',
-                  isActive ? 'ring-2 ring-brand' : 'hover:ring-2 hover:ring-line',
+                  isActive
+                    ? 'ring-2 ring-brand'
+                    : 'hover:ring-2 hover:ring-line',
                 )}
                 style={{ backgroundColor: colorSwatches[color] ?? color }}
               />
-            )
+            );
           })}
         </div>
       </FilterSection>
 
-      <FilterSection title={t('filters.price')} activeCount={priceRange.isActive ? 1 : 0}>
-        <form onSubmit={priceRange.handleSubmit} className="flex items-center gap-2">
+      <FilterSection
+        title={t('filters.price')}
+        activeCount={priceRange.isActive ? 1 : 0}
+      >
+        <form
+          onSubmit={priceRange.handleSubmit}
+          className="flex items-center gap-2"
+        >
           <input
             type="number"
             inputMode="numeric"
@@ -143,7 +189,13 @@ export const Filters = ({ options, filters, onChange }: FiltersProps) => {
         </form>
       </FilterSection>
 
-      <FilterSection title={t('filters.offers')} activeCount={[filters.isOnSale, filters.isNew, filters.isTrending].filter(Boolean).length}>
+      <FilterSection
+        title={t('filters.offers')}
+        activeCount={
+          [filters.isOnSale, filters.isNew, filters.isTrending].filter(Boolean)
+            .length
+        }
+      >
         <div className="flex flex-col gap-3">
           {(
             [
@@ -152,12 +204,17 @@ export const Filters = ({ options, filters, onChange }: FiltersProps) => {
               ['isTrending', 'filters.trending'],
             ] as const
           ).map(([key, labelKey]) => (
-            <label key={key} className="flex cursor-pointer items-center gap-3 text-sm">
+            <label
+              key={key}
+              className="flex cursor-pointer items-center gap-3 text-sm"
+            >
               <input
                 type="checkbox"
                 className={checkboxClasses}
                 checked={filters[key] ?? false}
-                onChange={(event) => onChange({ [key]: event.target.checked || undefined })}
+                onChange={(event) =>
+                  onChange({ [key]: event.target.checked || undefined })
+                }
               />
               {t(labelKey)}
             </label>
@@ -165,5 +222,5 @@ export const Filters = ({ options, filters, onChange }: FiltersProps) => {
         </div>
       </FilterSection>
     </div>
-  )
-}
+  );
+};

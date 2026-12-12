@@ -1,19 +1,21 @@
-import { cn } from '@/helpers/cn'
-import { brand } from '@/config/brand'
-import { useTranslation } from 'react-i18next'
-import { useLocation } from 'react-router-dom'
-import { formatTime } from '@/helpers/formatDate'
-import { useSupportChat } from './hooks/useSupportChat'
-import { quickReplyKeys } from './helpers/createChatMessage'
-import { ChatIcon, CloseIcon, SendIcon } from '@/components/Icons/Icons'
-import './SupportChat.css'
+import { cn } from '@/helpers/cn';
+import { brand } from '@/config/brand';
+import { useTranslation } from 'react-i18next';
+import { useLocation } from 'react-router-dom';
+import { formatTime } from '@/helpers/formatDate';
+import { useSupportChat } from './hooks/useSupportChat';
+import { quickReplyKeys } from './helpers/createChatMessage';
+import { ChatIcon, CloseIcon, SendIcon } from '@/components/Icons/Icons';
+import './SupportChat.css';
 
-const pathsWithStickyBar = ['/basket', '/product/']
+const pathsWithStickyBar = ['/basket', '/product/'];
 
 export const SupportChat = () => {
-  const { t } = useTranslation()
-  const { pathname } = useLocation()
-  const hasStickyBar = pathsWithStickyBar.some((pathPrefix) => pathname.startsWith(pathPrefix))
+  const { t } = useTranslation();
+  const { pathname } = useLocation();
+  const hasStickyBar = pathsWithStickyBar.some((pathPrefix) =>
+    pathname.startsWith(pathPrefix),
+  );
   const {
     closeChat,
     draft,
@@ -25,7 +27,7 @@ export const SupportChat = () => {
     openChat,
     sendMessage,
     setDraft,
-  } = useSupportChat()
+  } = useSupportChat();
 
   return (
     <>
@@ -39,32 +41,52 @@ export const SupportChat = () => {
               <ChatIcon size={20} />
             </div>
             <div className="flex-1">
-              <h2 className="font-bold">{t('chat.title', { brand: brand.shortName })}</h2>
+              <h2 className="font-bold">
+                {t('chat.title', { brand: brand.shortName })}
+              </h2>
               <p className="flex items-center gap-1.5 text-xs text-white/85">
-                <span className="size-2 rounded-full bg-green-300" /> {t('chat.online')}
+                <span className="size-2 rounded-full bg-green-300" />{' '}
+                {t('chat.online')}
               </p>
             </div>
-            <button type="button" onClick={closeChat} aria-label={t('chat.close')}>
+            <button
+              type="button"
+              onClick={closeChat}
+              aria-label={t('chat.close')}
+            >
               <CloseIcon />
             </button>
           </header>
 
           <div className="flex flex-1 flex-col gap-3 overflow-y-auto p-4">
             {messages.map((message) => (
-              <div key={message.id} className={cn('flex flex-col gap-1', message.author === 'user' ? 'items-end' : 'items-start')}>
+              <div
+                key={message.id}
+                className={cn(
+                  'flex flex-col gap-1',
+                  message.author === 'user' ? 'items-end' : 'items-start',
+                )}
+              >
                 <p
                   className={cn(
                     'max-w-[85%] px-4 py-2.5 text-sm',
-                    message.author === 'user' ? 'rounded-2xl rounded-br-sm bg-brand text-white' : 'rounded-2xl rounded-bl-sm bg-surface-muted',
+                    message.author === 'user'
+                      ? 'rounded-2xl rounded-br-sm bg-brand text-white'
+                      : 'rounded-2xl rounded-bl-sm bg-surface-muted',
                   )}
                 >
                   {message.text}
                 </p>
-                <span className="text-[10px] text-content-muted">{formatTime(message.createdAt)}</span>
+                <span className="text-[10px] text-content-muted">
+                  {formatTime(message.createdAt)}
+                </span>
               </div>
             ))}
             {isTyping && (
-              <div className="flex w-fit gap-1 rounded-2xl rounded-bl-sm bg-surface-muted px-4 py-3.5" aria-label={t('chat.typing')}>
+              <div
+                className="flex w-fit gap-1 rounded-2xl rounded-bl-sm bg-surface-muted px-4 py-3.5"
+                aria-label={t('chat.typing')}
+              >
                 <span className="supportChatTypingDot" />
                 <span className="supportChatTypingDot" />
                 <span className="supportChatTypingDot" />
@@ -88,7 +110,10 @@ export const SupportChat = () => {
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="flex items-center gap-2 border-t border-line p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+          <form
+            onSubmit={handleSubmit}
+            className="flex items-center gap-2 border-t border-line p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
+          >
             <input
               value={draft}
               onChange={(event) => setDraft(event.target.value)}
@@ -114,12 +139,13 @@ export const SupportChat = () => {
         aria-label={isOpen ? t('chat.closeSupport') : t('chat.open')}
         className={cn(
           'supportChatLauncher fixed right-3 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-50 flex size-12 items-center justify-center rounded-full bg-brand text-white shadow-lg transition-transform hover:scale-105 sm:size-14 md:right-6 md:bottom-6',
-          hasStickyBar && 'max-md:bottom-[calc(9rem+env(safe-area-inset-bottom))]',
+          hasStickyBar &&
+            'max-md:bottom-[calc(9rem+env(safe-area-inset-bottom))]',
           isOpen && 'max-sm:hidden',
         )}
       >
         {isOpen ? <CloseIcon /> : <ChatIcon />}
       </button>
     </>
-  )
-}
+  );
+};

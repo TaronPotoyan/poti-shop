@@ -19,12 +19,22 @@
 
 .heroCarouselShade {
   @apply absolute inset-0 -z-10;
-  background: linear-gradient(0deg, rgb(0 0 0 / 0.82) 0%, rgb(0 0 0 / 0.35) 50%, rgb(0 0 0 / 0.08) 100%);
+  background: linear-gradient(
+    0deg,
+    rgb(0 0 0 / 0.82) 0%,
+    rgb(0 0 0 / 0.35) 50%,
+    rgb(0 0 0 / 0.08) 100%
+  );
 }
 
 @media (min-width: 640px) {
   .heroCarouselShade {
-    background: linear-gradient(90deg, rgb(0 0 0 / 0.75) 0%, rgb(0 0 0 / 0.35) 55%, rgb(0 0 0 / 0) 100%);
+    background: linear-gradient(
+      90deg,
+      rgb(0 0 0 / 0.75) 0%,
+      rgb(0 0 0 / 0.35) 55%,
+      rgb(0 0 0 / 0) 100%
+    );
   }
 }
 

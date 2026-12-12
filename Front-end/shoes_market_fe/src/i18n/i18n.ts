@@ -1,23 +1,28 @@
-import i18n from 'i18next'
-import { hy } from './locales/hy'
-import { ru } from './locales/ru'
-import { en } from './locales/en'
-import { currency } from '@/config/currency'
-import { initReactI18next } from 'react-i18next'
-import { defaultLanguage, isSupportedLanguage, type LanguageCode, languageStorageKey } from './languages'
+import i18n from 'i18next';
+import { hy } from './locales/hy';
+import { ru } from './locales/ru';
+import { en } from './locales/en';
+import { currency } from '@/config/currency';
+import { initReactI18next } from 'react-i18next';
+import {
+  defaultLanguage,
+  isSupportedLanguage,
+  type LanguageCode,
+  languageStorageKey,
+} from './languages';
 
 const readSavedLanguage = (): LanguageCode => {
   try {
-    const savedLanguage = localStorage.getItem(languageStorageKey)
-    return isSupportedLanguage(savedLanguage) ? savedLanguage : defaultLanguage
+    const savedLanguage = localStorage.getItem(languageStorageKey);
+    return isSupportedLanguage(savedLanguage) ? savedLanguage : defaultLanguage;
   } catch {
-    return defaultLanguage
+    return defaultLanguage;
   }
-}
+};
 
 const applyDocumentLanguage = (language: string) => {
-  document.documentElement.lang = language
-}
+  document.documentElement.lang = language;
+};
 
 void i18n.use(initReactI18next).init({
   resources: {
@@ -28,19 +33,22 @@ void i18n.use(initReactI18next).init({
   lng: readSavedLanguage(),
   fallbackLng: defaultLanguage,
   supportedLngs: ['hy', 'ru', 'en'],
-  interpolation: { escapeValue: false, defaultVariables: { currency: currency.name } },
+  interpolation: {
+    escapeValue: false,
+    defaultVariables: { currency: currency.name },
+  },
   returnNull: false,
-})
+});
 
-applyDocumentLanguage(i18n.language)
+applyDocumentLanguage(i18n.language);
 
 i18n.on('languageChanged', (language) => {
-  applyDocumentLanguage(language)
+  applyDocumentLanguage(language);
   try {
-    localStorage.setItem(languageStorageKey, language)
+    localStorage.setItem(languageStorageKey, language);
   } catch {
-    return
+    return;
   }
-})
+});
 
-export { i18n }
+export { i18n };

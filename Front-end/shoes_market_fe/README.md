@@ -14,11 +14,11 @@ Demo account (mock API): `demo@shoes.market` / `demo1234`
 
 ## Environment
 
-| Variable | Description |
-| --- | --- |
-| `VITE_USE_MOCK_API` | `true` uses the in-browser mock API, `false` calls `VITE_API_BASE_URL` |
-| `VITE_API_BASE_URL` | Backend base URL |
-| `VITE_FEATURE_AI_TRY_ON` | Enables the AI try-on generate button |
+| Variable                 | Description                                                            |
+| ------------------------ | ---------------------------------------------------------------------- |
+| `VITE_USE_MOCK_API`      | `true` uses the in-browser mock API, `false` calls `VITE_API_BASE_URL` |
+| `VITE_API_BASE_URL`      | Backend base URL                                                       |
+| `VITE_FEATURE_AI_TRY_ON` | Enables the AI try-on generate button                                  |
 
 ## Structure
 
@@ -77,18 +77,18 @@ Maintenance mode: run the **Maintenance mode** workflow (Actions tab → Run wor
 
 Secrets (Settings → Secrets and variables → Actions → Secrets):
 
-| Name | Value |
-| --- | --- |
-| `SERVER_USER` | SSH user on the server (must be able to run `docker`) |
-| `SERVER_SSH_KEY` | private key whose public key is in the server's `~/.ssh/authorized_keys` |
-| `SERVER_SSH_PORT` | optional, defaults to `22` |
+| Name              | Value                                                                    |
+| ----------------- | ------------------------------------------------------------------------ |
+| `SERVER_USER`     | SSH user on the server (must be able to run `docker`)                    |
+| `SERVER_SSH_KEY`  | private key whose public key is in the server's `~/.ssh/authorized_keys` |
+| `SERVER_SSH_PORT` | optional, defaults to `22`                                               |
 
 Variables (same page → Variables), all optional:
 
-| Name | Default |
-| --- | --- |
-| `SERVER_HOST` | `207.180.204.62` |
-| `PUBLIC_PORT` | `80` |
-| `VITE_USE_MOCK_API` | `true` |
-| `VITE_API_BASE_URL` | `http://207.180.204.62:8000/api` |
-| `VITE_FEATURE_AI_TRY_ON` | `false` |
+| Name                     | Default                          |
+| ------------------------ | -------------------------------- |
+| `SERVER_HOST`            | `207.180.204.62`                 |
+| `PUBLIC_PORT`            | `80`                             |
+| `VITE_USE_MOCK_API`      | `true`                           |
+| `VITE_API_BASE_URL`      | `http://207.180.204.62:8000/api` |
+| `VITE_FEATURE_AI_TRY_ON` | `false`                          |

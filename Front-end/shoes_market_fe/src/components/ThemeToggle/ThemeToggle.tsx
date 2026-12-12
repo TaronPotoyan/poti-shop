@@ -1,12 +1,12 @@
-import { useTranslation } from 'react-i18next'
-import { useThemeStore } from '@/store/themeStore'
-import { MoonIcon, SunIcon } from '@/components/Icons/Icons'
+import { useTranslation } from 'react-i18next';
+import { useThemeStore } from '@/store/themeStore';
+import { MoonIcon, SunIcon } from '@/components/Icons/Icons';
 
 export const ThemeToggle = () => {
-  const { t } = useTranslation()
-  const theme = useThemeStore((state) => state.theme)
-  const toggleTheme = useThemeStore((state) => state.toggleTheme)
-  const isDark = theme === 'dark'
+  const { t } = useTranslation();
+  const theme = useThemeStore((state) => state.theme);
+  const toggleTheme = useThemeStore((state) => state.toggleTheme);
+  const isDark = theme === 'dark';
 
   return (
     <button
@@ -18,5 +18,5 @@ export const ThemeToggle = () => {
     >
       {isDark ? <SunIcon /> : <MoonIcon />}
     </button>
-  )
-}
+  );
+};

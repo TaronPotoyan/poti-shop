@@ -1,11 +1,11 @@
-import { cn } from '@/helpers/cn'
-import { brand } from '@/config/brand'
-import potiLogo from '@/assets/logo/potiLogo.png'
-import './Logo.css'
+import { cn } from '@/helpers/cn';
+import { brand } from '@/config/brand';
+import potiLogo from '@/assets/logo/potiLogo.png';
+import './Logo.css';
 
 interface LogoProps {
-  className?: string
-  height?: number
+  className?: string;
+  height?: number;
 }
 
 export const Logo = ({ className, height = 40 }: LogoProps) => (
@@ -18,4 +18,4 @@ export const Logo = ({ className, height = 40 }: LogoProps) => (
     style={{ height, width: 'auto' }}
     className={cn('brandLogo', className)}
   />
-)
+);

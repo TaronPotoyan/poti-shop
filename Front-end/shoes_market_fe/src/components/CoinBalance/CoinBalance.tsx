@@ -1,14 +1,14 @@
-import { Link } from 'react-router-dom'
-import { routes } from '@/config/routes'
-import { useTranslation } from 'react-i18next'
-import { useAuthStore } from '@/store/authStore'
-import { CoinIcon } from '@/components/Icons/Icons'
-import { formatCoins } from '@/helpers/formatCoins'
+import { Link } from 'react-router-dom';
+import { routes } from '@/config/routes';
+import { useTranslation } from 'react-i18next';
+import { useAuthStore } from '@/store/authStore';
+import { CoinIcon } from '@/components/Icons/Icons';
+import { formatCoins } from '@/helpers/formatCoins';
 
 export const CoinBalance = () => {
-  const { t } = useTranslation()
-  const balance = useAuthStore((state) => state.user?.balance)
-  if (balance === undefined) return null
+  const { t } = useTranslation();
+  const balance = useAuthStore((state) => state.user?.balance);
+  if (balance === undefined) return null;
 
   return (
     <Link
@@ -19,5 +19,5 @@ export const CoinBalance = () => {
       <CoinIcon size={16} strokeWidth={2.2} />
       {formatCoins(balance)}
     </Link>
-  )
-}
+  );
+};

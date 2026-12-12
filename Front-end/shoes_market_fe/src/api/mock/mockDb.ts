@@ -1,23 +1,24 @@
-import type { Order } from '@/types/order'
+import type { Order } from '@/types/order';
 
 export interface MockUserRecord {
-  id: string
-  email: string
-  name: string
-  password: string
-  avatarUrl: string
-  balance: number
-  createdAt: string
+  id: string;
+  email: string;
+  name: string;
+  password: string;
+  avatarUrl: string;
+  balance: number;
+  createdAt: string;
 }
 
 interface MockDbState {
-  users: MockUserRecord[]
-  orders: Record<string, Order[]>
+  users: MockUserRecord[];
+  orders: Record<string, Order[]>;
 }
 
-const storageKey = 'shoesMarketMockDb'
+const storageKey = 'shoesMarketMockDb';
 
-const defaultAvatar = (seed: string) => `https://api.dicebear.com/9.x/notionists/svg?seed=${encodeURIComponent(seed)}`
+const defaultAvatar = (seed: string) =>
+  `https://api.dicebear.com/9.x/notionists/svg?seed=${encodeURIComponent(seed)}`;
 
 const createInitialState = (): MockDbState => ({
   users: [
@@ -32,50 +33,60 @@ const createInitialState = (): MockDbState => ({
     },
   ],
   orders: {},
-})
+});
 
 const readState = (): MockDbState => {
   try {
-    const raw = localStorage.getItem(storageKey)
-    return raw ? (JSON.parse(raw) as MockDbState) : createInitialState()
+    const raw = localStorage.getItem(storageKey);
+    return raw ? (JSON.parse(raw) as MockDbState) : createInitialState();
   } catch {
-    return createInitialState()
+    return createInitialState();
   }
-}
+};
 
-let state = readState()
+let state = readState();
 
 const persist = () => {
   try {
-    localStorage.setItem(storageKey, JSON.stringify(state))
+    localStorage.setItem(storageKey, JSON.stringify(state));
   } catch {
-    return
+    return;
   }
-}
+};
 
 export const mockDb = {
   defaultAvatar,
   getUsers: () => state.users,
   findUserById: (id: string) => state.users.find((user) => user.id === id),
   findUserByEmail: (email: string) =>
-    state.users.find((user) => user.email.toLowerCase() === email.trim().toLowerCase()),
+    state.users.find(
+      (user) => user.email.toLowerCase() === email.trim().toLowerCase(),
+    ),
   addUser: (user: MockUserRecord) => {
-    state = { ...state, users: [...state.users, user] }
-    persist()
-    return user
+    state = { ...state, users: [...state.users, user] };
+    persist();
+    return user;
   },
   updateUser: (id: string, changes: Partial<MockUserRecord>) => {
     state = {
       ...state,
-      users: state.users.map((user) => (user.id === id ? { ...user, ...changes } : user)),
-    }
-    persist()
-    return state.users.find((user) => user.id === id)
+      users: state.users.map((user) =>
+        user.id === id ? { ...user, ...changes } : user,
+      ),
+    };
+    persist();
+    return state.users.find((user) => user.id === id);
   },
   getOrders: (userId: string) => state.orders[userId] ?? [],
   addOrder: (userId: string, order: Order) => {
-    state = { ...state, orders: { ...state.orders, [userId]: [order, ...(state.orders[userId] ?? [])] } }
-    persist()
-    return order
+    state = {
+      ...state,
+      orders: {
+        ...state.orders,
+        [userId]: [order, ...(state.orders[userId] ?? [])],
+      },
+    };
+    persist();
+    return order;
   },
-}
+};

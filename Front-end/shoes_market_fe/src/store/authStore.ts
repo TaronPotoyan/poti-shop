@@ -1,13 +1,13 @@
-import { create } from 'zustand'
-import type { User } from '@/types/user'
-import { persist } from 'zustand/middleware'
+import { create } from 'zustand';
+import type { User } from '@/types/user';
+import { persist } from 'zustand/middleware';
 
 interface AuthState {
-  token: string | null
-  user: User | null
-  setSession: (token: string, user: User) => void
-  setUser: (user: User) => void
-  logout: () => void
+  token: string | null;
+  user: User | null;
+  setSession: (token: string, user: User) => void;
+  setUser: (user: User) => void;
+  logout: () => void;
 }
 
 export const useAuthStore = create<AuthState>()(
@@ -21,6 +21,7 @@ export const useAuthStore = create<AuthState>()(
     }),
     { name: 'shoesMarketAuth' },
   ),
-)
+);
 
-export const useIsAuthenticated = () => useAuthStore((state) => Boolean(state.token))
+export const useIsAuthenticated = () =>
+  useAuthStore((state) => Boolean(state.token));

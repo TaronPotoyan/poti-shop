@@ -1,10 +1,10 @@
-import { create } from 'zustand'
-import { persist } from 'zustand/middleware'
+import { create } from 'zustand';
+import { persist } from 'zustand/middleware';
 
 interface LikedState {
-  productIds: string[]
-  toggleLiked: (productId: string) => void
-  clear: () => void
+  productIds: string[];
+  toggleLiked: (productId: string) => void;
+  clear: () => void;
 }
 
 export const useLikedStore = create<LikedState>()(
@@ -21,6 +21,7 @@ export const useLikedStore = create<LikedState>()(
     }),
     { name: 'shoesMarketLiked' },
   ),
-)
+);
 
-export const useIsLiked = (productId: string) => useLikedStore((state) => state.productIds.includes(productId))
+export const useIsLiked = (productId: string) =>
+  useLikedStore((state) => state.productIds.includes(productId));

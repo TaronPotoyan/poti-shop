@@ -1,6 +1,11 @@
-import type { ProductSort } from '@/types/product'
+import type { ProductSort } from '@/types/product';
 
-export const sortOptions: ProductSort[] = ['popular', 'newest', 'priceAsc', 'priceDesc']
+export const sortOptions: ProductSort[] = [
+  'popular',
+  'newest',
+  'priceAsc',
+  'priceDesc',
+];
 
 export const colorSwatches: Record<string, string> = {
   black: 'rgb(17 17 17)',
@@ -12,7 +17,9 @@ export const colorSwatches: Record<string, string> = {
   green: 'rgb(22 163 74)',
   blue: 'rgb(37 99 235)',
   brown: 'rgb(120 72 40)',
-}
+};
 
 export const toggleValue = <T>(values: T[] = [], value: T) =>
-  values.includes(value) ? values.filter((item) => item !== value) : [...values, value]
+  values.includes(value)
+    ? values.filter((item) => item !== value)
+    : [...values, value];

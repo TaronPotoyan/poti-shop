@@ -1,13 +1,17 @@
-import { Spinner } from '@/components/Spinner/Spinner'
-import type { ButtonHTMLAttributes, ReactNode } from 'react'
-import { type ButtonSize, type ButtonVariant, getButtonClasses } from './helpers/getButtonClasses'
+import { Spinner } from '@/components/Spinner/Spinner';
+import type { ButtonHTMLAttributes, ReactNode } from 'react';
+import {
+  type ButtonSize,
+  type ButtonVariant,
+  getButtonClasses,
+} from './helpers/getButtonClasses';
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: ButtonVariant
-  size?: ButtonSize
-  isLoading?: boolean
-  isFullWidth?: boolean
-  leftIcon?: ReactNode
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  isLoading?: boolean;
+  isFullWidth?: boolean;
+  leftIcon?: ReactNode;
 }
 
 export const Button = ({
@@ -31,4 +35,4 @@ export const Button = ({
     {isLoading ? <Spinner size={18} /> : leftIcon}
     {children}
   </button>
-)
+);

@@ -1,19 +1,31 @@
-import { useMemo } from 'react'
-import { useSearchParams } from 'react-router-dom'
-import type { ProductFilters } from '@/types/product'
-import { countActiveFilters, filtersToParams, parseFiltersFromParams } from '../helpers/filterSearchParams'
+import { useMemo } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import type { ProductFilters } from '@/types/product';
+import {
+  countActiveFilters,
+  filtersToParams,
+  parseFiltersFromParams,
+} from '../helpers/filterSearchParams';
 
-export const catalogPageSize = 12
+export const catalogPageSize = 12;
 
 export const useCatalogFilters = () => {
-  const [searchParams, setSearchParams] = useSearchParams()
-  const filters = useMemo(() => parseFiltersFromParams(searchParams), [searchParams])
+  const [searchParams, setSearchParams] = useSearchParams();
+  const filters = useMemo(
+    () => parseFiltersFromParams(searchParams),
+    [searchParams],
+  );
 
   const updateFilters = (changes: Partial<ProductFilters>) => {
-    setSearchParams(filtersToParams({ ...filters, ...changes }), { replace: true })
-  }
+    setSearchParams(filtersToParams({ ...filters, ...changes }), {
+      replace: true,
+    });
+  };
 
-  const clearFilters = () => setSearchParams(filtersToParams({ query: filters.query, sort: filters.sort }))
+  const clearFilters = () =>
+    setSearchParams(
+      filtersToParams({ query: filters.query, sort: filters.sort }),
+    );
 
   return {
     filters,
@@ -21,5 +33,5 @@ export const useCatalogFilters = () => {
     activeFilterCount: countActiveFilters(filters),
     updateFilters,
     clearFilters,
-  }
-}
+  };
+};

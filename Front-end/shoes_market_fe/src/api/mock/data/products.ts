@@ -1,11 +1,12 @@
-import type { Product } from '@/types/product'
+import type { Product } from '@/types/product';
 
 const imageUrl = (photoId: string) =>
-  `https://images.unsplash.com/photo-${photoId}?auto=format&fit=crop&w=900&q=80`
+  `https://images.unsplash.com/photo-${photoId}?auto=format&fit=crop&w=900&q=80`;
 
-const allSizes = [36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46]
+const allSizes = [36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46];
 
-const daysAgo = (days: number) => new Date(Date.now() - days * 86_400_000).toISOString()
+const daysAgo = (days: number) =>
+  new Date(Date.now() - days * 86_400_000).toISOString();
 
 export const mockProducts: Product[] = [
   {
@@ -18,8 +19,12 @@ export const mockProducts: Product[] = [
     oldPrice: 159,
     colors: ['red'],
     sizes: allSizes,
-    images: [imageUrl('1542291026-7eec264c27ff'), imageUrl('1608231387042-66d1773070a5')],
-    description: 'Lightweight running shoe with responsive foam and a breathable mesh upper built for daily miles.',
+    images: [
+      imageUrl('1542291026-7eec264c27ff'),
+      imageUrl('1608231387042-66d1773070a5'),
+    ],
+    description:
+      'Lightweight running shoe with responsive foam and a breathable mesh upper built for daily miles.',
     rating: 4.8,
     reviewsCount: 412,
     isTrending: true,
@@ -35,8 +40,12 @@ export const mockProducts: Product[] = [
     price: 95,
     colors: ['white'],
     sizes: allSizes,
-    images: [imageUrl('1549298916-b41d501d3772'), imageUrl('1600185365483-26d7a4cc7519')],
-    description: 'Clean leather court sneaker that pairs with everything. A wardrobe staple since forever.',
+    images: [
+      imageUrl('1549298916-b41d501d3772'),
+      imageUrl('1600185365483-26d7a4cc7519'),
+    ],
+    description:
+      'Clean leather court sneaker that pairs with everything. A wardrobe staple since forever.',
     rating: 4.6,
     reviewsCount: 288,
     isTrending: true,
@@ -52,8 +61,12 @@ export const mockProducts: Product[] = [
     price: 140,
     colors: ['black', 'white'],
     sizes: [40, 41, 42, 43, 44, 45, 46],
-    images: [imageUrl('1560769629-975ec94e6a86'), imageUrl('1595950653106-6c9ebd614d3a')],
-    description: 'Low-top street sneaker with a padded collar and grippy rubber outsole.',
+    images: [
+      imageUrl('1560769629-975ec94e6a86'),
+      imageUrl('1595950653106-6c9ebd614d3a'),
+    ],
+    description:
+      'Low-top street sneaker with a padded collar and grippy rubber outsole.',
     rating: 4.5,
     reviewsCount: 157,
     isTrending: true,
@@ -71,7 +84,8 @@ export const mockProducts: Product[] = [
     colors: ['green', 'black'],
     sizes: [39, 40, 41, 42, 43, 44, 45],
     images: [imageUrl('1606107557195-0e29a4b5b4aa')],
-    description: 'Fast, firm and grippy. A tempo trainer for runners who want to go quicker.',
+    description:
+      'Fast, firm and grippy. A tempo trainer for runners who want to go quicker.',
     rating: 4.4,
     reviewsCount: 96,
     isTrending: false,
@@ -88,7 +102,8 @@ export const mockProducts: Product[] = [
     colors: ['grey'],
     sizes: allSizes,
     images: [imageUrl('1539185441755-769473a23570')],
-    description: 'Suede and mesh retro runner with ENCAP cushioning for all-day comfort.',
+    description:
+      'Suede and mesh retro runner with ENCAP cushioning for all-day comfort.',
     rating: 4.7,
     reviewsCount: 341,
     isTrending: true,
@@ -104,8 +119,12 @@ export const mockProducts: Product[] = [
     price: 70,
     colors: ['black', 'white'],
     sizes: allSizes,
-    images: [imageUrl('1525966222134-fcfa99b8ae77'), imageUrl('1491553895911-0055eca6402d')],
-    description: 'The iconic high-top canvas sneaker. Simple, timeless, endlessly customisable.',
+    images: [
+      imageUrl('1525966222134-fcfa99b8ae77'),
+      imageUrl('1491553895911-0055eca6402d'),
+    ],
+    description:
+      'The iconic high-top canvas sneaker. Simple, timeless, endlessly customisable.',
     rating: 4.6,
     reviewsCount: 920,
     isTrending: true,
@@ -123,7 +142,8 @@ export const mockProducts: Product[] = [
     colors: ['black', 'white'],
     sizes: allSizes,
     images: [imageUrl('1460353581641-37baddab0fa2')],
-    description: 'Skate-ready low-top with the signature side stripe and waffle outsole.',
+    description:
+      'Skate-ready low-top with the signature side stripe and waffle outsole.',
     rating: 4.5,
     reviewsCount: 610,
     isTrending: false,
@@ -140,7 +160,8 @@ export const mockProducts: Product[] = [
     colors: ['blue'],
     sizes: [36, 37, 38, 39, 40, 41],
     images: [imageUrl('1515955656352-a1fa3ffcd111')],
-    description: 'Soft, bouncy and bright blue. A cushioned daily trainer designed for her stride.',
+    description:
+      'Soft, bouncy and bright blue. A cushioned daily trainer designed for her stride.',
     rating: 4.9,
     reviewsCount: 233,
     isTrending: true,
@@ -158,7 +179,8 @@ export const mockProducts: Product[] = [
     colors: ['brown'],
     sizes: [40, 41, 42, 43, 44, 45, 46],
     images: [imageUrl('1543508282-6319a3e2621f')],
-    description: 'Waterproof nubuck boot with a lugged sole for trails and city streets alike.',
+    description:
+      'Waterproof nubuck boot with a lugged sole for trails and city streets alike.',
     rating: 4.7,
     reviewsCount: 178,
     isTrending: false,
@@ -175,7 +197,8 @@ export const mockProducts: Product[] = [
     colors: ['orange', 'white'],
     sizes: [36, 37, 38, 39, 40, 41, 42],
     images: [imageUrl('1512374382149-233c42b6a83b')],
-    description: 'Visible air cushioning and a sunset colourway that turns heads.',
+    description:
+      'Visible air cushioning and a sunset colourway that turns heads.',
     rating: 4.8,
     reviewsCount: 389,
     isTrending: true,
@@ -192,7 +215,8 @@ export const mockProducts: Product[] = [
     colors: ['black'],
     sizes: [40, 41, 42, 43, 44, 45, 46],
     images: [imageUrl('1584735175315-9d5df23860e6')],
-    description: 'Energy-returning midsole and a sock-like knit upper for long, comfortable runs.',
+    description:
+      'Energy-returning midsole and a sock-like knit upper for long, comfortable runs.',
     rating: 4.8,
     reviewsCount: 502,
     isTrending: true,
@@ -209,7 +233,8 @@ export const mockProducts: Product[] = [
     colors: ['red', 'black', 'white'],
     sizes: [40, 41, 42, 43, 44, 45, 46],
     images: [imageUrl('1597045566677-8cf032ed6634')],
-    description: 'High-top basketball shoe with ankle support and court-gripping traction.',
+    description:
+      'High-top basketball shoe with ankle support and court-gripping traction.',
     rating: 4.9,
     reviewsCount: 720,
     isTrending: true,
@@ -227,7 +252,8 @@ export const mockProducts: Product[] = [
     colors: ['black'],
     sizes: [36, 37, 38, 39, 40, 41],
     images: [imageUrl('1603808033192-082d6919d3e1')],
-    description: 'Minimal slip-on with a memory-foam insole. Easy on, easy off.',
+    description:
+      'Minimal slip-on with a memory-foam insole. Easy on, easy off.',
     rating: 4.3,
     reviewsCount: 88,
     isTrending: false,
@@ -244,7 +270,8 @@ export const mockProducts: Product[] = [
     colors: ['blue', 'white'],
     sizes: allSizes,
     images: [imageUrl('1605348532760-6753d2c43329')],
-    description: 'Stability running shoe with GEL cushioning for overpronators.',
+    description:
+      'Stability running shoe with GEL cushioning for overpronators.',
     rating: 4.7,
     reviewsCount: 265,
     isTrending: false,
@@ -261,7 +288,8 @@ export const mockProducts: Product[] = [
     colors: ['white', 'green'],
     sizes: allSizes,
     images: [imageUrl('1600269452121-4f2416e55c28')],
-    description: 'Vintage-inspired court shoe with soft leather and a gum sole.',
+    description:
+      'Vintage-inspired court shoe with soft leather and a gum sole.',
     rating: 4.5,
     reviewsCount: 142,
     isTrending: false,
@@ -278,7 +306,8 @@ export const mockProducts: Product[] = [
     colors: ['black', 'white'],
     sizes: allSizes,
     images: [imageUrl('1595341888016-a392ef81b7de')],
-    description: 'The black-and-white low-top everyone wants. Crisp leather, classic shape.',
+    description:
+      'The black-and-white low-top everyone wants. Crisp leather, classic shape.',
     rating: 4.8,
     reviewsCount: 1032,
     isTrending: true,
@@ -295,7 +324,8 @@ export const mockProducts: Product[] = [
     colors: ['pink', 'white'],
     sizes: [36, 37, 38, 39, 40, 41],
     images: [imageUrl('1556906781-9a412961c28c')],
-    description: 'Platform court sneaker with a bold stacked sole and pastel overlays.',
+    description:
+      'Platform court sneaker with a bold stacked sole and pastel overlays.',
     rating: 4.6,
     reviewsCount: 199,
     isTrending: true,
@@ -313,7 +343,8 @@ export const mockProducts: Product[] = [
     colors: ['blue'],
     sizes: [40, 41, 42, 43, 44, 45, 46],
     images: [imageUrl('1562183241-b937e95585b6')],
-    description: 'Plush Fresh Foam midsole for a smooth ride from first mile to last.',
+    description:
+      'Plush Fresh Foam midsole for a smooth ride from first mile to last.',
     rating: 4.6,
     reviewsCount: 121,
     isTrending: false,
@@ -330,7 +361,8 @@ export const mockProducts: Product[] = [
     colors: ['black'],
     sizes: [36, 37, 38, 39, 40, 41, 42],
     images: [imageUrl('1608231387042-66d1773070a5')],
-    description: 'Smooth leather Chelsea boot with elastic side panels and an air-cushioned sole.',
+    description:
+      'Smooth leather Chelsea boot with elastic side panels and an air-cushioned sole.',
     rating: 4.7,
     reviewsCount: 310,
     isTrending: false,
@@ -364,7 +396,8 @@ export const mockProducts: Product[] = [
     colors: ['white', 'grey'],
     sizes: allSizes,
     images: [imageUrl('1600185365483-26d7a4cc7519')],
-    description: 'Responsive Zoom cushioning and multidirectional traction for explosive play.',
+    description:
+      'Responsive Zoom cushioning and multidirectional traction for explosive play.',
     rating: 4.6,
     reviewsCount: 143,
     isTrending: false,
@@ -381,7 +414,8 @@ export const mockProducts: Product[] = [
     colors: ['green'],
     sizes: [36, 37, 38, 39, 40, 41],
     images: [imageUrl('1595950653106-6c9ebd614d3a')],
-    description: 'Soft suede upper and a slim silhouette. A street classic since 1968.',
+    description:
+      'Soft suede upper and a slim silhouette. A street classic since 1968.',
     rating: 4.4,
     reviewsCount: 95,
     isTrending: false,
@@ -398,7 +432,8 @@ export const mockProducts: Product[] = [
     colors: ['grey', 'black'],
     sizes: [40, 41, 42, 43, 44, 45, 46],
     images: [imageUrl('1551107696-a4b0c5a0d9a2')],
-    description: 'Built for the gym: stable heel, flexible forefoot and a durable upper.',
+    description:
+      'Built for the gym: stable heel, flexible forefoot and a durable upper.',
     rating: 4.5,
     reviewsCount: 112,
     isTrending: true,
@@ -422,4 +457,4 @@ export const mockProducts: Product[] = [
     isNew: true,
     createdAt: daysAgo(7),
   },
-]
+];

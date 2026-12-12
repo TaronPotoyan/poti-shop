@@ -1,32 +1,70 @@
-import { cn } from '@/helpers/cn'
-import { routes } from '@/config/routes'
-import { NavLink } from 'react-router-dom'
-import { useTranslation } from 'react-i18next'
-import { useCartCount } from '@/store/cartStore'
-import { useAuthStore } from '@/store/authStore'
-import { useLikedStore } from '@/store/likedStore'
-import { CounterBadge } from '@/components/CounterBadge/CounterBadge'
-import { BagIcon, HeartIcon, HomeIcon, SearchIcon, UserIcon } from '@/components/Icons/Icons'
+import { cn } from '@/helpers/cn';
+import { routes } from '@/config/routes';
+import { NavLink } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import { useCartCount } from '@/store/cartStore';
+import { useAuthStore } from '@/store/authStore';
+import { useLikedStore } from '@/store/likedStore';
+import { CounterBadge } from '@/components/CounterBadge/CounterBadge';
+import {
+  BagIcon,
+  HeartIcon,
+  HomeIcon,
+  SearchIcon,
+  UserIcon,
+} from '@/components/Icons/Icons';
 
 export const BottomNav = () => {
-  const { t } = useTranslation()
-  const cartCount = useCartCount()
-  const likedCount = useLikedStore((state) => state.productIds.length)
-  const user = useAuthStore((state) => state.user)
+  const { t } = useTranslation();
+  const cartCount = useCartCount();
+  const likedCount = useLikedStore((state) => state.productIds.length);
+  const user = useAuthStore((state) => state.user);
 
   const navigationItems = [
-    { label: t('nav.home'), to: routes.home, icon: <HomeIcon />, count: 0, isEnd: true },
-    { label: t('nav.catalog'), to: routes.catalog, icon: <SearchIcon />, count: 0, isEnd: false },
-    { label: t('nav.liked'), to: routes.liked, icon: <HeartIcon />, count: likedCount, isEnd: false },
-    { label: t('nav.basket'), to: routes.basket, icon: <BagIcon />, count: cartCount, isEnd: false },
     {
-      label: user ? t('nav.account') : t('common.signIn'),
-      to: user ? routes.profile : routes.login,
-      icon: user ? <img src={user.avatarUrl} alt="" className="size-6 rounded-full bg-brand-soft object-cover" /> : <UserIcon />,
+      label: t('nav.home'),
+      to: routes.home,
+      icon: <HomeIcon />,
+      count: 0,
+      isEnd: true,
+    },
+    {
+      label: t('nav.catalog'),
+      to: routes.catalog,
+      icon: <SearchIcon />,
       count: 0,
       isEnd: false,
     },
-  ]
+    {
+      label: t('nav.liked'),
+      to: routes.liked,
+      icon: <HeartIcon />,
+      count: likedCount,
+      isEnd: false,
+    },
+    {
+      label: t('nav.basket'),
+      to: routes.basket,
+      icon: <BagIcon />,
+      count: cartCount,
+      isEnd: false,
+    },
+    {
+      label: user ? t('nav.account') : t('common.signIn'),
+      to: user ? routes.profile : routes.login,
+      icon: user ? (
+        <img
+          src={user.avatarUrl}
+          alt=""
+          className="size-6 rounded-full bg-brand-soft object-cover"
+        />
+      ) : (
+        <UserIcon />
+      ),
+      count: 0,
+      isEnd: false,
+    },
+  ];
 
   return (
     <nav
@@ -56,5 +94,5 @@ export const BottomNav = () => {
         ))}
       </ul>
     </nav>
-  )
-}
+  );
+};

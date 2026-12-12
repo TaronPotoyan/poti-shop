@@ -16,7 +16,7 @@ npm run build                # tsc -b (typecheck) + vite build
 npm run preview
 ```
 
-There is no test suite. CI (`.github/workflows/ci-cd.yml`) runs `npm ci` → lint → build, so lint and `npm run build` must pass.
+There is no test suite. CI (`.github/workflows/shop.yml` at the repo root) runs `npm ci` → lint → build, so lint and `npm run build` must pass.
 
 Demo account for the mock API: `demo@shoes.market` / `demo1234`.
 

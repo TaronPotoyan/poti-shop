@@ -1,11 +1,11 @@
-import { create } from 'zustand'
+import { create } from 'zustand';
 
 interface UiState {
-  isSupportChatOpen: boolean
-  aiTryOnProductId: string | null
-  setSupportChatOpen: (isOpen: boolean) => void
-  openAiTryOn: (productId: string) => void
-  closeAiTryOn: () => void
+  isSupportChatOpen: boolean;
+  aiTryOnProductId: string | null;
+  setSupportChatOpen: (isOpen: boolean) => void;
+  openAiTryOn: (productId: string) => void;
+  closeAiTryOn: () => void;
 }
 
 export const useUiStore = create<UiState>()((set) => ({
@@ -14,4 +14,4 @@ export const useUiStore = create<UiState>()((set) => ({
   setSupportChatOpen: (isSupportChatOpen) => set({ isSupportChatOpen }),
   openAiTryOn: (aiTryOnProductId) => set({ aiTryOnProductId }),
   closeAiTryOn: () => set({ aiTryOnProductId: null }),
-}))
+}));

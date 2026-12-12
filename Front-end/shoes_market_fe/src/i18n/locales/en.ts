@@ -98,7 +98,8 @@ export const en = {
   home: {
     heroEyebrow: 'New season drop',
     heroTitle: 'Step into something new',
-    heroSubtitle: 'The freshest sneakers from Nike, Adidas, New Balance and more. Pay with {{currency}}.',
+    heroSubtitle:
+      'The freshest sneakers from Nike, Adidas, New Balance and more. Pay with {{currency}}.',
     shopNewIn: 'Shop new in',
     shopTrending: 'Shop trending',
     trendingTitle: 'Trending now',
@@ -116,7 +117,8 @@ export const en = {
     goToSlide: 'Show slide {{index}}',
     aiEyebrow: 'Coming soon',
     aiTitle: 'See yourself in any pair with AI',
-    aiText: 'Upload a photo and our AI will generate you wearing the shoes — before you spend a single {{currency}}. Look for the “Try on with AI” button on every product.',
+    aiText:
+      'Upload a photo and our AI will generate you wearing the shoes — before you spend a single {{currency}}. Look for the “Try on with AI” button on every product.',
   },
   categories: {
     sneakers: 'Sneakers',
@@ -178,7 +180,8 @@ export const en = {
     newIn: 'New in',
     trending: 'Trending now',
     emptyTitle: 'Nothing found',
-    emptyText: "We couldn't find any shoes matching your search. Try removing some filters.",
+    emptyText:
+      "We couldn't find any shoes matching your search. Try removing some filters.",
     clearFilters: 'Clear filters',
   },
   pagination: {
@@ -192,7 +195,8 @@ export const en = {
   basket: {
     title: 'My basket',
     emptyTitle: 'Your basket is empty',
-    emptyText: 'Items remain in your basket until you check out. Start adding your favourite pairs!',
+    emptyText:
+      'Items remain in your basket until you check out. Start adding your favourite pairs!',
     remove: 'Remove {{name}}',
     sizeLabel: 'Size: EU {{size}}',
     saveForLater: 'Save for later',
@@ -273,7 +277,8 @@ export const en = {
     welcomeBonus: 'New members get a 100 {{currency}} welcome bonus 🎉',
     welcomeBack: 'Welcome back!',
     accountCreated: 'Account created — enjoy 100 {{currency}} welcome bonus!',
-    oauthSoon: '{{provider}} sign-in will be available once the backend is connected',
+    oauthSoon:
+      '{{provider}} sign-in will be available once the backend is connected',
     callbackFailed: 'Sign-in failed',
     backToSignIn: 'Back to sign in',
     signingIn: 'Signing you in…',
@@ -301,16 +306,20 @@ export const en = {
     message: 'Message',
     send: 'Send message',
     typing: 'Support is typing',
-    welcome: 'Hi! 👋 Welcome to {{brand}} support. Ask us about sizes, delivery, returns or {{currency}}.',
+    welcome:
+      'Hi! 👋 Welcome to {{brand}} support. Ask us about sizes, delivery, returns or {{currency}}.',
     sendFailed: 'Sorry, we could not send your message. Please try again.',
     autoReplies: {
       coin: '1 {{currency}} equals 1 USD. You can top up your balance on the Profile page.',
       size: 'Most of our sneakers fit true to size. If you are between sizes, we recommend going half a size up.',
-      returns: 'You can return any unworn item within 30 days. Your {{currency}} will be refunded to your balance.',
-      delivery: 'Orders ship within 1–2 business days. You can track them in Order history.',
+      returns:
+        'You can return any unworn item within 30 days. Your {{currency}} will be refunded to your balance.',
+      delivery:
+        'Orders ship within 1–2 business days. You can track them in Order history.',
       ai: 'AI try-on is coming soon! You will be able to see yourself wearing any pair.',
       greeting: 'Hi there! 👋 How can we help you today?',
-      fallback: 'Thanks for your message! A support agent will get back to you shortly.',
+      fallback:
+        'Thanks for your message! A support agent will get back to you shortly.',
     },
     quickReplies: {
       coin: 'How does {{currency}} work?',
@@ -322,7 +331,8 @@ export const en = {
   ai: {
     title: 'AI try-on',
     soonStrong: 'Coming soon.',
-    soonText: 'Upload a photo and our AI will show you wearing this pair. The feature switches on as soon as the backend is ready.',
+    soonText:
+      'Upload a photo and our AI will show you wearing this pair. The feature switches on as soon as the backend is ready.',
     yourPhoto: 'Your photo',
     result: 'AI result',
     resultAlt: 'AI try-on result',
@@ -349,7 +359,8 @@ export const en = {
     pay: 'Pay for any order instantly from your balance.',
     refund: 'Refunds and returns go back to your balance as {{currency}}.',
     linkCard: 'Link bank card',
-    linkCardSoon: 'Card linking will be available soon. Payments are processed securely by our payment provider — we never store your card details.',
+    linkCardSoon:
+      'Card linking will be available soon. Payments are processed securely by our payment provider — we never store your card details.',
     learnMore: 'How it works',
   },
   notFound: {
@@ -357,8 +368,10 @@ export const en = {
     text: "The page you are looking for doesn't exist.",
     back: 'Back to home',
   },
-}
+};
 
-type DeepStringRecord<T> = { [Key in keyof T]: T[Key] extends string ? string : DeepStringRecord<T[Key]> }
+type DeepStringRecord<T> = {
+  [Key in keyof T]: T[Key] extends string ? string : DeepStringRecord<T[Key]>;
+};
 
-export type TranslationResources = DeepStringRecord<typeof en>
+export type TranslationResources = DeepStringRecord<typeof en>;

@@ -9,4 +9,4 @@ export const routes = {
   login: '/login',
   register: '/register',
   authCallback: '/auth/callback',
-}
+};

@@ -1,7 +1,9 @@
-import { cn } from '@/helpers/cn'
-import './Skeleton.css'
+import { cn } from '@/helpers/cn';
+import './Skeleton.css';
 
-export const Skeleton = ({ className }: { className?: string }) => <div aria-hidden="true" className={cn('skeleton', className)} />
+export const Skeleton = ({ className }: { className?: string }) => (
+  <div aria-hidden="true" className={cn('skeleton', className)} />
+);
 
 export const ProductCardSkeleton = () => (
   <div className="flex flex-col gap-2.5 sm:gap-3">
@@ -10,7 +12,7 @@ export const ProductCardSkeleton = () => (
     <Skeleton className="h-4 w-3/4" />
     <Skeleton className="h-4 w-1/4" />
   </div>
-)
+);
 
 export const SearchSuggestionSkeleton = () => (
   <div className="flex items-center gap-3 px-4 py-2.5">
@@ -21,10 +23,14 @@ export const SearchSuggestionSkeleton = () => (
     </div>
     <Skeleton className="h-4 w-14" />
   </div>
-)
+);
 
 export const PageSkeleton = () => (
-  <div className="container-page flex flex-col gap-6 py-6 sm:py-8" role="status" aria-busy="true">
+  <div
+    className="container-page flex flex-col gap-6 py-6 sm:py-8"
+    role="status"
+    aria-busy="true"
+  >
     <div className="flex flex-col items-center gap-3 border-b border-line pb-6">
       <Skeleton className="h-8 w-1/2 max-w-xs" />
       <Skeleton className="h-4 w-1/3 max-w-40" />
@@ -35,4 +41,4 @@ export const PageSkeleton = () => (
       ))}
     </div>
   </div>
-)
+);
