@@ -4,7 +4,7 @@ The **notifications** microservice of Shoes Market (NestJS 12).
 
 - HTTP API under `/api/notifications`, health check at `GET /health`
 - RabbitMQ consumer on queue `notifications_queue`
-- PostgreSQL (TypeORM, schema `notifications` in the shared `poti-db` database), Redis
+- MongoDB (Mongoose, shared `poti-db` database), Redis
 - Shared modules from [`@taronpotoyan/shoes-market-shared`](https://github.com/TaronPotoyan/shoes-market-shared)
 
 ## Run

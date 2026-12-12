@@ -12,6 +12,7 @@ x-app: &app
     DB_MIGRATIONS_RUN: ${DB_MIGRATIONS_RUN:-true}
   depends_on: &app-deps
     postgres: { condition: service_healthy }
+    mongodb: { condition: service_healthy }
     redis: { condition: service_healthy }
     rabbitmq: { condition: service_healthy }
 
@@ -34,6 +35,19 @@ services:
       test: ['CMD-SHELL', 'pg_isready -U $${POSTGRES_USER}']
       interval: 5s
       timeout: 3s
+      retries: 20
+
+  mongodb:
+    image: mongo:8
+    restart: unless-stopped
+    ports: ['27017:27017']
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test:
+        ['CMD', 'mongosh', '--quiet', '--eval', "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
       retries: 20
 
   redis:
@@ -96,6 +110,7 @@ services:
     environment:
       <<: *app-env
       PORT: 3002
+      MONGODB_URI: mongodb://mongodb:27017/poti-db
       S3_ENDPOINT: http://s3:9000
       S3_PUBLIC_URL: ${S3_PUBLIC_URL:-http://localhost:9000}
       S3_REGION: us-east-1
@@ -132,6 +147,7 @@ services:
     environment:
       <<: *app-env
       PORT: 3005
+      MONGODB_URI: mongodb://mongodb:27017/poti-db
 
   # API gateway: HTTP for the frontends (http://localhost:8000/api), RabbitMQ to the services.
   gateway:
@@ -158,6 +174,7 @@ secrets:
 
 volumes:
   postgres-data:
+  mongo-data:
   redis-data:
   rabbitmq-data:
   s3-data:

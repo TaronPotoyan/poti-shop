@@ -8,6 +8,7 @@ resources:
   - namespace.yaml
   - config.yaml
   - infra/postgres.yaml
+  - infra/mongodb.yaml
   - infra/redis.yaml
   - infra/rabbitmq.yaml
   - infra/s3.yaml

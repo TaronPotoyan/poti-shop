@@ -3,17 +3,18 @@
 Local development workspace (npm workspaces), docker-compose and Kubernetes manifests
 for the Shoes Market microservices. Each service is its own repository:
 
-| Folder           | Repository                                                              | Port | Postgres schema (in `poti-db`)    |
+| Folder           | Repository                                                              | Port | Database (`poti-db`)              |
 | ---------------- | ----------------------------------------------------------------------- | ---- | --------------------------------- |
 | `shared/`        | `shoes-market-shared` (npm package `@taronpotoyan/shoes-market-shared`) | –    | –                                 |
-| `users/`         | `shoes-market-users`                                                    | 3001 | `users`                           |
-| `marketplace/`   | `shoes-market-marketplace`                                              | 3002 | `marketplace` + S3 images         |
-| `orders/`        | `shoes-market-orders`                                                   | 3003 | `orders`                          |
-| `transactions/`  | `shoes-market-transactions`                                             | 3004 | `transactions`                    |
-| `notifications/` | `shoes-market-notifications`                                            | 3005 | `notifications`                   |
+| `users/`         | `shoes-market-users`                                                    | 3001 | Postgres, schema `users`          |
+| `marketplace/`   | `shoes-market-marketplace`                                              | 3002 | MongoDB + S3 images               |
+| `orders/`        | `shoes-market-orders`                                                   | 3003 | Postgres, schema `orders`         |
+| `transactions/`  | `shoes-market-transactions`                                             | 3004 | Postgres, schema `transactions`   |
+| `notifications/` | `shoes-market-notifications`                                            | 3005 | MongoDB                           |
 
-All services share one Postgres database, `poti-db`; each keeps its tables and its
+The Postgres services share one database, `poti-db`; each keeps its tables and its
 TypeORM `migrations` table in its own schema (created by `docker/postgres/init.sql`).
+The MongoDB services share one Mongo database, also named `poti-db`.
 
 Each service uses Redis, consumes its own RabbitMQ queue (`<name>_queue`), serves its
 HTTP API under `/api/<name>` and has `GET /health`.
@@ -24,7 +25,7 @@ HTTP API under `/api/<name>` and has `GET /health`.
 npm run clone        # clone/pull the 6 repositories into this folder
 npm run env:init     # .env files from .env.example
 npm install          # installs every workspace and builds shared/
-npm run infra:up     # Postgres, Redis, RabbitMQ, S3 (RustFS)
+npm run infra:up     # Postgres, MongoDB, Redis, RabbitMQ, S3 (RustFS)
 npm run dev          # shared in watch mode + all 5 services in watch mode
 ```
 
@@ -60,7 +61,7 @@ JPEG, PNG, WebP, GIF and AVIF are accepted, up to 5 MB each (checked by content,
 
 ## Kubernetes (`k8s/`)
 
-Kustomize, namespace `poti`: Postgres, Redis, RabbitMQ, S3 (StatefulSets),
+Kustomize, namespace `poti`: Postgres, MongoDB, Redis, RabbitMQ, S3 (StatefulSets),
 the 5 services, the storefront (`shop`) and `admin` React apps, and an nginx Ingress:
 
 | Host               | `/`   | `/api/<service>` | `/shoes-market-images` |
