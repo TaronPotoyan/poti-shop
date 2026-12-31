@@ -1,7 +1,3 @@
-# syntax=docker/dockerfile:1
-# Builds one backend service from the npm workspace in this folder, using the
-# shared package from ./shared (no GitHub Packages token needed).
-#   docker build -f Dockerfile.service --build-arg SERVICE=users --build-arg PORT=3001 .
 ARG NODE_IMAGE=node:24-alpine
 
 FROM ${NODE_IMAGE} AS build
