@@ -43,7 +43,7 @@ jobs:
       - name: docker compose
         run: |
           cp .env.example .env
-          NODE_AUTH_TOKEN=dummy docker compose --profile apps config --quiet
+          docker compose --profile apps config --quiet
       - name: kustomize render
         run: |
           kubectl kustomize k8s/overlays/minikube > /dev/null

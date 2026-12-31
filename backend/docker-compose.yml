@@ -16,8 +16,6 @@ x-app: &app
     redis: { condition: service_healthy }
     rabbitmq: { condition: service_healthy }
 
-x-build-secrets: &build-secrets
-  secrets: [npm_token]
 
 services:
   postgres:
@@ -96,7 +94,7 @@ services:
   users:
     <<: *app
     image: ${REGISTRY:-ghcr.io/taronpotoyan}/shoes-market-users:${TAG:-latest}
-    build: { context: ./users, <<: *build-secrets }
+    build: { context: ./users, dockerfile: ../Dockerfile.service, args: { PORT: 3001 } }
     ports: ['3001:3001']
     environment:
       <<: *app-env
@@ -105,7 +103,7 @@ services:
   marketplace:
     <<: *app
     image: ${REGISTRY:-ghcr.io/taronpotoyan}/shoes-market-marketplace:${TAG:-latest}
-    build: { context: ./marketplace, <<: *build-secrets }
+    build: { context: ./marketplace, dockerfile: ../Dockerfile.service, args: { PORT: 3002 } }
     ports: ['3002:3002']
     environment:
       <<: *app-env
@@ -124,7 +122,7 @@ services:
   orders:
     <<: *app
     image: ${REGISTRY:-ghcr.io/taronpotoyan}/shoes-market-orders:${TAG:-latest}
-    build: { context: ./orders, <<: *build-secrets }
+    build: { context: ./orders, dockerfile: ../Dockerfile.service, args: { PORT: 3003 } }
     ports: ['3003:3003']
     environment:
       <<: *app-env
@@ -133,7 +131,7 @@ services:
   transactions:
     <<: *app
     image: ${REGISTRY:-ghcr.io/taronpotoyan}/shoes-market-transactions:${TAG:-latest}
-    build: { context: ./transactions, <<: *build-secrets }
+    build: { context: ./transactions, dockerfile: ../Dockerfile.service, args: { PORT: 3004 } }
     ports: ['3004:3004']
     environment:
       <<: *app-env
@@ -142,7 +140,7 @@ services:
   notifications:
     <<: *app
     image: ${REGISTRY:-ghcr.io/taronpotoyan}/shoes-market-notifications:${TAG:-latest}
-    build: { context: ./notifications, <<: *build-secrets }
+    build: { context: ./notifications, dockerfile: ../Dockerfile.service, args: { PORT: 3005 } }
     ports: ['3005:3005']
     environment:
       <<: *app-env
@@ -167,10 +165,6 @@ services:
       RPC_TIMEOUT_MS: 10000
     depends_on:
       rabbitmq: { condition: service_healthy }
-
-secrets:
-  npm_token:
-    environment: NODE_AUTH_TOKEN
 
 volumes:
   postgres-data:
