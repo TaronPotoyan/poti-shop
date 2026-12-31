@@ -155,9 +155,9 @@ services:
     image: ${REGISTRY:-ghcr.io/taronpotoyan}/shoes-market-gateway:${TAG:-latest}
     build:
       {
-        context: .,
-        dockerfile: Dockerfile.service,
-        args: { SERVICE: gateway, PORT: 8000 },
+        context: gateway,
+        dockerfile: ../Dockerfile.service,
+        args: { PORT: 8000 },
       }
     ports: ['8000:8000']
     environment:

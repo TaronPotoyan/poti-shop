@@ -1,32 +1,23 @@
+# Builds one standalone service. Build context is the service folder:
+#   docker build -f Dockerfile.service --build-arg PORT=3001 users
 ARG NODE_IMAGE=node:24-alpine
 
 FROM ${NODE_IMAGE} AS build
-ARG SERVICE
 WORKDIR /app
+COPY package.json package-lock.json ./
+RUN --mount=type=cache,target=/root/.npm npm ci --ignore-scripts
 COPY . .
-ENV WS="-w @taronpotoyan/shoes-market-shared -w shoes-market-${SERVICE}"
-RUN --mount=type=cache,target=/root/.npm npm ci --ignore-scripts $WS
-RUN npm run build -w @taronpotoyan/shoes-market-shared \
- && npm run build -w "shoes-market-${SERVICE}"
-# Reinstall production dependencies only and keep just what the service needs.
-RUN --mount=type=cache,target=/root/.npm \
-    find . -name node_modules -type d -prune -exec rm -rf {} + \
- && npm ci --ignore-scripts --omit=dev $WS \
- && mkdir -p /out \
- && cp -a package.json node_modules /out/ \
- && mkdir -p /out/shared /out/${SERVICE} \
- && cp -a shared/package.json shared/dist /out/shared/ \
- && cp -a ${SERVICE}/package.json ${SERVICE}/dist /out/${SERVICE}/ \
- && if [ -d ${SERVICE}/node_modules ]; then cp -a ${SERVICE}/node_modules /out/${SERVICE}/; fi \
- && if [ -d shared/node_modules ]; then cp -a shared/node_modules /out/shared/; fi
+RUN npm run build
+RUN --mount=type=cache,target=/root/.npm npm prune --omit=dev --ignore-scripts
 
 FROM ${NODE_IMAGE} AS runtime
-ARG SERVICE
 ARG PORT=3001
 ENV NODE_ENV=production PORT=${PORT}
 RUN apk add --no-cache tini
-COPY --from=build --chown=node:node /out /app
-WORKDIR /app/${SERVICE}
+WORKDIR /app
+COPY --from=build --chown=node:node /app/package.json ./
+COPY --from=build --chown=node:node /app/node_modules ./node_modules
+COPY --from=build --chown=node:node /app/dist ./dist
 USER node
 EXPOSE ${PORT}
 HEALTHCHECK --interval=15s --timeout=3s --start-period=20s --retries=3 \
